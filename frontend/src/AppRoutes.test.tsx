@@ -101,6 +101,14 @@ describe('CareerFlow public routes', () => {
     expect(interviews).toContain('Checking your session');
     expect(interviews).not.toContain('Interview calendar');
 
+    const career = renderRoute('/career');
+    expect(career).toContain('Checking your session');
+    expect(career).not.toContain('Private CV documents');
+
+    const reminders = renderRoute('/reminders');
+    expect(reminders).toContain('Checking your session');
+    expect(reminders).not.toContain('Application reminders');
+
     expect(sanitizeReturnPath('/workspace')).toBe('/workspace');
     expect(sanitizeReturnPath('/profile?tab=security')).toBe('/profile?tab=security');
     expect(sanitizeReturnPath('https://evil.example/phish')).toBe('/workspace');

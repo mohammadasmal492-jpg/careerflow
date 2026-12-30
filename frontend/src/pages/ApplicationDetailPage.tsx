@@ -43,6 +43,11 @@ export function ApplicationDetailPage() {
   const [interviewStatus, setInterviewStatus] = useState<string | null>(null);
   const [interviewError, setInterviewError] = useState<string | null>(null);
 
+  const [reminderMessage, setReminderMessage] = useState('');
+  const [reminderDueDate, setReminderDueDate] = useState('');
+  const [reminderStatus, setReminderStatus] = useState<string | null>(null);
+  const [reminderError, setReminderError] = useState<string | null>(null);
+
   const loadDetail = useCallback(async () => {
     if (!applicationId) return;
     setLoading(true);
@@ -193,6 +198,37 @@ export function ApplicationDetailPage() {
       setInterviewError(body.error?.message ?? 'Could not schedule interview.');
     } catch {
       setInterviewError('Could not reach the CareerFlow server.');
+    }
+  }
+
+  async function handleAddReminder(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!session || !record || !reminderMessage.trim() || !reminderDueDate) return;
+    setReminderStatus(null);
+    setReminderError(null);
+    try {
+      const res = await fetch(`/api/v1/applications/${record.id}/notifications`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': session.csrfToken,
+        },
+        body: JSON.stringify({
+          message: reminderMessage.trim(),
+          dueDate: reminderDueDate,
+        }),
+      });
+      if (res.ok) {
+        setReminderMessage('');
+        setReminderDueDate('');
+        setReminderStatus('Reminder added. View it in Reminders.');
+        return;
+      }
+      const body = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+      setReminderError(body.error?.message ?? 'Could not add reminder.');
+    } catch {
+      setReminderError('Could not reach the CareerFlow server.');
     }
   }
 
@@ -512,6 +548,73 @@ export function ApplicationDetailPage() {
                 className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-surface hover:bg-primary-hover"
               >
                 Schedule
+              </button>
+            </form>
+          </section>
+
+          <section className="rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-heading">Add follow-up reminder</h2>
+              <Link
+                to="/reminders"
+                className="text-sm font-semibold text-primary underline underline-offset-4"
+              >
+                Open reminders
+              </Link>
+            </div>
+            {reminderStatus && (
+              <p
+                role="status"
+                className="mt-3 rounded-lg bg-success-bg px-4 py-2.5 text-sm font-medium text-success-text"
+              >
+                {reminderStatus}
+              </p>
+            )}
+            {reminderError && (
+              <p
+                role="alert"
+                className="mt-3 rounded-lg bg-[#FEE2E2] px-4 py-2.5 text-sm font-medium text-[#991B1B]"
+              >
+                {reminderError}
+              </p>
+            )}
+            <form
+              onSubmit={handleAddReminder}
+              className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"
+            >
+              <div className="flex-1">
+                <label htmlFor="reminder-message" className="block text-sm font-semibold">
+                  Reminder message
+                </label>
+                <input
+                  id="reminder-message"
+                  type="text"
+                  required
+                  value={reminderMessage}
+                  onChange={(event) => setReminderMessage(event.target.value)}
+                  placeholder="Follow up with recruiter"
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-secondary bg-surface px-3.5 text-sm"
+                />
+              </div>
+              <div>
+                <label htmlFor="reminder-date" className="block text-sm font-semibold">
+                  Due date
+                </label>
+                <input
+                  id="reminder-date"
+                  type="date"
+                  required
+                  value={reminderDueDate}
+                  onChange={(event) => setReminderDueDate(event.target.value)}
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-secondary bg-surface px-3.5 text-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                data-surface="primary"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-surface hover:bg-primary-hover"
+              >
+                Add reminder
               </button>
             </form>
           </section>

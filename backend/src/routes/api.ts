@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import {
   createApplicationHistoryController,
   createChangeStageController,
@@ -14,6 +14,12 @@ import {
   createRegisterController,
   sessionController,
 } from '../controllers/auth.ts';
+import {
+  createDocumentsControllers,
+  createGoalsControllers,
+  createRemindersControllers,
+  createSkillsControllers,
+} from '../controllers/career.ts';
 import { healthController } from '../controllers/health.ts';
 import {
   createApplicationStatisticsController,
@@ -40,6 +46,7 @@ import {
   createPrismaApplicationRepository,
 } from '../services/application.ts';
 import { createPrismaUserRepository } from '../services/auth.ts';
+import { createCareerService, createPrismaCareerRepository } from '../services/career.ts';
 import {
   createInterviewService,
   createPrismaInterviewRepository,
@@ -58,6 +65,7 @@ import {
 import { createPrismaSessionRepository, createSessionService } from '../services/session.ts';
 import type { ApplicationRepository } from '../types/application.ts';
 import type { UserRepository } from '../types/auth.ts';
+import type { CareerRepository } from '../types/career.ts';
 import type { InterviewRepository, StatisticsRepository } from '../types/interview.ts';
 import type { PasswordResetNotifier, PasswordResetRepository } from '../types/password-reset.ts';
 import type { EmailChangeNotifier, ProfileRepository } from '../types/profile.ts';
@@ -70,6 +78,15 @@ import {
   validateStageUpdate,
 } from '../validators/application.ts';
 import { validateLoginRequest, validateRegisterRequest } from '../validators/auth.ts';
+import {
+  validateGoalCreate,
+  validateGoalPatch,
+  validateReminderCreate,
+  validateReminderListQuery,
+  validateReminderPatch,
+  validateSkillInput,
+  validateUuidParam,
+} from '../validators/career.ts';
 import { validateHealthRequest } from '../validators/health.ts';
 import {
   validateInterviewCreate,
@@ -99,6 +116,7 @@ export interface ApiDependencies {
   readonly applicationRepository?: ApplicationRepository;
   readonly statisticsRepository?: StatisticsRepository;
   readonly interviewRepository?: InterviewRepository;
+  readonly careerRepository?: CareerRepository;
   readonly now?: () => Date;
   readonly secureCookies?: boolean;
 }
@@ -113,9 +131,15 @@ export function createApiRouter(deps: ApiDependencies = {}) {
   const applicationRepository = deps.applicationRepository ?? createPrismaApplicationRepository();
   const statisticsRepository = deps.statisticsRepository ?? createPrismaStatisticsRepository();
   const interviewRepository = deps.interviewRepository ?? createPrismaInterviewRepository();
+  const careerRepository = deps.careerRepository ?? createPrismaCareerRepository();
   const sessionService = createSessionService(sessionRepository, deps.now);
   const applicationService = createApplicationService(applicationRepository, deps.now);
   const interviewService = createInterviewService(interviewRepository, deps.now);
+  const careerService = createCareerService(careerRepository, deps.now);
+  const skillsCtrl = createSkillsControllers(careerService);
+  const goalsCtrl = createGoalsControllers(careerService);
+  const docsCtrl = createDocumentsControllers(careerService);
+  const remindersCtrl = createRemindersControllers(careerService);
   const passwordResetService = createPasswordResetService(
     userRepository,
     passwordResetRepository,
@@ -410,6 +434,175 @@ export function createApiRouter(deps: ApiDependencies = {}) {
     requireCsrf,
     validateInterviewIdParam,
     createCancelInterviewController(interviewService),
+  );
+
+  // Skills (CF-026)
+  router.get(
+    '/skills',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/skills';
+      next();
+    },
+    requireSession(sessionService),
+    skillsCtrl.list,
+  );
+  router.post(
+    '/skills',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/skills';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateSkillInput,
+    skillsCtrl.create,
+  );
+  router.patch(
+    '/skills/:skillId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/skills/:skillId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateUuidParam('skillId', 'skillId'),
+    validateSkillInput,
+    skillsCtrl.update,
+  );
+  router.delete(
+    '/skills/:skillId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/skills/:skillId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateUuidParam('skillId', 'skillId'),
+    skillsCtrl.remove,
+  );
+
+  // Career Goals (CF-027)
+  router.get(
+    '/goals',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/goals';
+      next();
+    },
+    requireSession(sessionService),
+    goalsCtrl.list,
+  );
+  router.post(
+    '/goals',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/goals';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateGoalCreate,
+    goalsCtrl.create,
+  );
+  router.patch(
+    '/goals/:goalId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/goals/:goalId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateUuidParam('goalId', 'goalId'),
+    validateGoalPatch,
+    goalsCtrl.update,
+  );
+  router.delete(
+    '/goals/:goalId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/goals/:goalId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateUuidParam('goalId', 'goalId'),
+    goalsCtrl.remove,
+  );
+
+  // Private CV Documents (CF-028)
+  router.get(
+    '/documents',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/documents';
+      next();
+    },
+    requireSession(sessionService),
+    docsCtrl.list,
+  );
+  router.post(
+    '/documents',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/documents';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    express.raw({ type: 'multipart/form-data', limit: '5242880' }),
+    docsCtrl.upload,
+  );
+  router.get(
+    '/documents/:documentId/content',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/documents/:documentId/content';
+      next();
+    },
+    requireSession(sessionService),
+    validateUuidParam('documentId', 'documentId'),
+    docsCtrl.download,
+  );
+  router.delete(
+    '/documents/:documentId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/documents/:documentId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateUuidParam('documentId', 'documentId'),
+    docsCtrl.remove,
+  );
+
+  // Application Reminders (CF-029)
+  router.get(
+    '/notifications',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/notifications';
+      next();
+    },
+    requireSession(sessionService),
+    validateReminderListQuery,
+    remindersCtrl.list,
+  );
+  router.post(
+    '/applications/:applicationId/notifications',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications/:applicationId/notifications';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateApplicationIdParam,
+    validateReminderCreate,
+    remindersCtrl.create,
+  );
+  router.patch(
+    '/notifications/:notificationId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/notifications/:notificationId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateUuidParam('notificationId', 'notificationId'),
+    validateReminderPatch,
+    remindersCtrl.update,
   );
 
   return router;

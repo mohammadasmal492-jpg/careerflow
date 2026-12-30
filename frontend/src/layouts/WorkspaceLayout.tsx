@@ -1,18 +1,22 @@
-import { LogOut } from 'lucide-react';
+import { LogOut, Moon, Sun } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { BrandMark } from '../components/BrandMark';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const WORKSPACE_LINKS = [
   { label: 'Dashboard', to: '/workspace' },
   { label: 'Applications', to: '/applications' },
   { label: 'Interviews', to: '/interviews' },
+  { label: 'Career', to: '/career' },
+  { label: 'Reminders', to: '/reminders' },
   { label: 'Profile', to: '/profile' },
 ] as const;
 
 export function WorkspaceLayout({ children }: { children: ReactNode }) {
-  const { session, logout } = useAuth();
+  const { logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -25,7 +29,7 @@ export function WorkspaceLayout({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-background text-heading">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex min-h-[72px] max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-2 sm:px-8 lg:px-10">
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-5">
             <Link
               to="/workspace"
               className="inline-flex min-h-11 items-center gap-2.5 rounded-lg text-xl font-bold tracking-tight text-heading"
@@ -34,7 +38,10 @@ export function WorkspaceLayout({ children }: { children: ReactNode }) {
               <span>CareerFlow</span>
             </Link>
 
-            <nav aria-label="Workspace" className="flex items-center gap-4 text-sm font-semibold">
+            <nav
+              aria-label="Workspace"
+              className="flex flex-wrap items-center gap-4 text-sm font-semibold"
+            >
               {WORKSPACE_LINKS.map((item) => {
                 const isActive =
                   location.pathname === item.to ||
@@ -53,12 +60,19 @@ export function WorkspaceLayout({ children }: { children: ReactNode }) {
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
-            {session && (
-              <span className="hidden text-sm font-medium text-secondary md:inline">
-                {session.user.email}
-              </span>
-            )}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-heading hover:border-secondary hover:text-primary"
+            >
+              {theme === 'dark' ? (
+                <Sun size={16} aria-hidden="true" />
+              ) : (
+                <Moon size={16} aria-hidden="true" />
+              )}
+            </button>
             <button
               type="button"
               onClick={() => void handleLogout()}
