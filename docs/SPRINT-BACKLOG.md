@@ -7,12 +7,12 @@ Sprint 1 is the current planning sprint. Review the [product backlog](PRODUCT-BA
 | 1 | Planning & Foundation | `sprint-01/planning-foundation` | 11 | 31 | 11 | 0 |
 | 2 | Authentication & Profile | `sprint-02/authentication-profile` | 6 | 26 | 6 | 0 |
 | 3 | Application Management | `sprint-03/application-management` | 4 | 17 | 4 | 0 |
-| 4 | Dashboard & Interviews | `sprint-04/dashboard-interviews` | 4 | 20 | 0 | 4 |
+| 4 | Dashboard & Interviews | `sprint-04/dashboard-interviews` | 4 | 20 | 4 | 0 |
 | 5 | Career Management | `sprint-05/career-management` | 5 | 21 | 0 | 5 |
 | 6 | Testing & Deployment | `sprint-06/testing-deployment` | 7 | 28 | 0 | 7 |
-| **Total** | | | **37** | **143** | **21** | **16** |
+| **Total** | | | **37** | **143** | **25** | **12** |
 
-**Status** · 0 Todo · 16 Backlog · 21 Done
+**Status** · 0 Todo · 12 Backlog · 25 Done
 
 ## Sprint 1 — Planning & Foundation
 
@@ -62,10 +62,10 @@ Students can review application metrics and schedule interviews.
 
 | ID | Task | Module | Priority | Points | Status | Depends on |
 | --- | --- | --- | --- | ---: | --- | --- |
-| [CF-022](PRODUCT-BACKLOG.md#cf-022) | Implement the statistics API | Analytics | High | 5 | Backlog | [CF-019](PRODUCT-BACKLOG.md#cf-019) |
-| [CF-023](PRODUCT-BACKLOG.md#cf-023) | Build dashboard analytics | Dashboard | High | 5 | Backlog | [CF-022](PRODUCT-BACKLOG.md#cf-022) |
-| [CF-024](PRODUCT-BACKLOG.md#cf-024) | Implement interview scheduling | Interviews | High | 5 | Backlog | [CF-021](PRODUCT-BACKLOG.md#cf-021) |
-| [CF-025](PRODUCT-BACKLOG.md#cf-025) | Build the interview calendar | Interviews | Medium | 5 | Backlog | [CF-024](PRODUCT-BACKLOG.md#cf-024) |
+| [CF-022](PRODUCT-BACKLOG.md#cf-022) | Implement the statistics API | Analytics | High | 5 | Done | [CF-019](PRODUCT-BACKLOG.md#cf-019) |
+| [CF-023](PRODUCT-BACKLOG.md#cf-023) | Build dashboard analytics | Dashboard | High | 5 | Done | [CF-022](PRODUCT-BACKLOG.md#cf-022) |
+| [CF-024](PRODUCT-BACKLOG.md#cf-024) | Implement interview scheduling | Interviews | High | 5 | Done | [CF-021](PRODUCT-BACKLOG.md#cf-021) |
+| [CF-025](PRODUCT-BACKLOG.md#cf-025) | Build the interview calendar | Interviews | Medium | 5 | Done | [CF-024](PRODUCT-BACKLOG.md#cf-024) |
 
 ## Sprint 5 — Career Management
 
