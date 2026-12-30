@@ -53,6 +53,17 @@ describe('CareerFlow public routes', () => {
     expect(markup).toContain('View on GitHub');
   });
 
+  it('renders the user registration form with 12-character guidance at /register', () => {
+    const markup = renderRoute('/register');
+
+    expect(markup).toContain('Create your account');
+    expect(markup).toContain('type="email"');
+    expect(markup).toContain('type="password"');
+    expect(markup).toContain('autoComplete="new-password"');
+    expect(markup).toContain('Use at least 12 characters.');
+    expect(markup).toContain('Create account');
+  });
+
   it('shows a link home for an unknown route', () => {
     const markup = renderRoute('/unknown');
 
