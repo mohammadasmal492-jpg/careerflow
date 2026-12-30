@@ -16,6 +16,14 @@ import {
 } from '../controllers/auth.ts';
 import { healthController } from '../controllers/health.ts';
 import {
+  createApplicationStatisticsController,
+  createCancelInterviewController,
+  createCreateInterviewController,
+  createGetInterviewController,
+  createListInterviewsController,
+  createUpdateInterviewController,
+} from '../controllers/interview.ts';
+import {
   createPasswordResetConfirmController,
   createPasswordResetRequestController,
 } from '../controllers/password-reset.ts';
@@ -33,6 +41,11 @@ import {
 } from '../services/application.ts';
 import { createPrismaUserRepository } from '../services/auth.ts';
 import {
+  createInterviewService,
+  createPrismaInterviewRepository,
+  createPrismaStatisticsRepository,
+} from '../services/interview.ts';
+import {
   createPasswordResetService,
   createPrismaPasswordResetRepository,
   noopResetNotifier,
@@ -45,6 +58,7 @@ import {
 import { createPrismaSessionRepository, createSessionService } from '../services/session.ts';
 import type { ApplicationRepository } from '../types/application.ts';
 import type { UserRepository } from '../types/auth.ts';
+import type { InterviewRepository, StatisticsRepository } from '../types/interview.ts';
 import type { PasswordResetNotifier, PasswordResetRepository } from '../types/password-reset.ts';
 import type { EmailChangeNotifier, ProfileRepository } from '../types/profile.ts';
 import type { SessionRepository } from '../types/session.ts';
@@ -57,6 +71,13 @@ import {
 } from '../validators/application.ts';
 import { validateLoginRequest, validateRegisterRequest } from '../validators/auth.ts';
 import { validateHealthRequest } from '../validators/health.ts';
+import {
+  validateInterviewCreate,
+  validateInterviewIdParam,
+  validateInterviewListQuery,
+  validateInterviewPatch,
+  validateStatisticsQuery,
+} from '../validators/interview.ts';
 import {
   validatePasswordResetConfirm,
   validatePasswordResetRequest,
@@ -76,6 +97,8 @@ export interface ApiDependencies {
   readonly profileRepository?: ProfileRepository;
   readonly emailChangeNotifier?: EmailChangeNotifier;
   readonly applicationRepository?: ApplicationRepository;
+  readonly statisticsRepository?: StatisticsRepository;
+  readonly interviewRepository?: InterviewRepository;
   readonly now?: () => Date;
   readonly secureCookies?: boolean;
 }
@@ -88,8 +111,11 @@ export function createApiRouter(deps: ApiDependencies = {}) {
     deps.passwordResetRepository ?? createPrismaPasswordResetRepository();
   const profileRepository = deps.profileRepository ?? createPrismaProfileRepository();
   const applicationRepository = deps.applicationRepository ?? createPrismaApplicationRepository();
+  const statisticsRepository = deps.statisticsRepository ?? createPrismaStatisticsRepository();
+  const interviewRepository = deps.interviewRepository ?? createPrismaInterviewRepository();
   const sessionService = createSessionService(sessionRepository, deps.now);
   const applicationService = createApplicationService(applicationRepository, deps.now);
+  const interviewService = createInterviewService(interviewRepository, deps.now);
   const passwordResetService = createPasswordResetService(
     userRepository,
     passwordResetRepository,
@@ -313,6 +339,77 @@ export function createApiRouter(deps: ApiDependencies = {}) {
     requireSession(sessionService),
     validateApplicationIdParam,
     createApplicationHistoryController(applicationService),
+  );
+
+  router.get(
+    '/statistics/applications',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/statistics/applications';
+      next();
+    },
+    requireSession(sessionService),
+    validateStatisticsQuery,
+    createApplicationStatisticsController(statisticsRepository),
+  );
+
+  router.post(
+    '/applications/:applicationId/interviews',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications/:applicationId/interviews';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateApplicationIdParam,
+    validateInterviewCreate,
+    createCreateInterviewController(interviewService),
+  );
+
+  router.get(
+    '/interviews',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/interviews';
+      next();
+    },
+    requireSession(sessionService),
+    validateInterviewListQuery,
+    createListInterviewsController(interviewService),
+  );
+
+  router.get(
+    '/interviews/:interviewId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/interviews/:interviewId';
+      next();
+    },
+    requireSession(sessionService),
+    validateInterviewIdParam,
+    createGetInterviewController(interviewService),
+  );
+
+  router.patch(
+    '/interviews/:interviewId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/interviews/:interviewId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateInterviewIdParam,
+    validateInterviewPatch,
+    createUpdateInterviewController(interviewService),
+  );
+
+  router.delete(
+    '/interviews/:interviewId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/interviews/:interviewId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateInterviewIdParam,
+    createCancelInterviewController(interviewService),
   );
 
   return router;
