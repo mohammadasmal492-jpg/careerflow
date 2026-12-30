@@ -1,12 +1,20 @@
 import { getDatabaseClient } from '../config/database.ts';
 import type {
+  AuthUserRecord,
   CreatedUserRecord,
+  LoginInput,
   RegisterInput,
   RegisteredAccountResponse,
   UserRepository,
 } from '../types/auth.ts';
+import type { SessionView } from '../types/session.ts';
 import { ApiError } from '../utils/api-error.ts';
-import { hashPassword } from '../utils/password.ts';
+import { hashPassword, verifyPassword } from '../utils/password.ts';
+import type { SessionService } from './session.ts';
+
+// Precomputed valid scrypt hash used to equalize work when a login email does not exist.
+const DUMMY_PASSWORD_HASH =
+  'scrypt$16384$8$1$00112233445566778899aabbccddeeff$00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000';
 
 function isUniqueConstraintError(error: unknown): boolean {
   return (
@@ -33,6 +41,14 @@ export function createPrismaUserRepository(): UserRepository {
         throw error;
       }
     },
+
+    async findUserByEmail(emailNormalized: string): Promise<AuthUserRecord | null> {
+      const client = getDatabaseClient();
+      return client.user.findUnique({
+        where: { emailNormalized },
+        select: { id: true, emailNormalized: true, passwordHash: true, name: true },
+      });
+    },
   };
 }
 
@@ -48,4 +64,26 @@ export async function registerUser(
     email: created.emailNormalized,
     message: 'Account created. You can now sign in.',
   };
+}
+
+export async function loginUser(
+  input: LoginInput,
+  userRepository: UserRepository,
+  sessionService: SessionService,
+): Promise<{ rawToken: string; sessionView: SessionView }> {
+  const user = await userRepository.findUserByEmail(input.email);
+  const passwordValid = await verifyPassword(
+    input.password,
+    user ? user.passwordHash : DUMMY_PASSWORD_HASH,
+  );
+
+  if (!user || !passwordValid) {
+    throw new ApiError(401, 'INVALID_CREDENTIALS', 'Invalid email or password.');
+  }
+
+  return sessionService.issueSession({
+    id: user.id,
+    name: user.name,
+    email: user.emailNormalized,
+  });
 }

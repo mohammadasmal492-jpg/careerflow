@@ -24,6 +24,10 @@ function createInMemoryUserRepository() {
       users.set(emailNormalized, record);
       return { id: record.id, emailNormalized: record.emailNormalized };
     },
+    async findUserByEmail(emailNormalized) {
+      const record = users.get(emailNormalized);
+      return record ? { ...record, name: null } : null;
+    },
   };
 
   return { repository, users };

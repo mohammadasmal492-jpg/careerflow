@@ -64,6 +64,15 @@ describe('CareerFlow public routes', () => {
     expect(markup).toContain('Create account');
   });
 
+  it('renders the sign-in form at /login', () => {
+    const markup = renderRoute('/login');
+
+    expect(markup).toContain('Sign in to CareerFlow');
+    expect(markup).toContain('type="email"');
+    expect(markup).toContain('autoComplete="current-password"');
+    expect(markup).toContain('Create an account');
+  });
+
   it('shows a link home for an unknown route', () => {
     const markup = renderRoute('/unknown');
 

@@ -182,8 +182,9 @@ export function RegisterPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-secondary">
-        <Link to="/" className="font-semibold text-primary underline underline-offset-4">
-          Back to CareerFlow
+        Already have an account?{' '}
+        <Link to="/login" className="font-semibold text-primary underline underline-offset-4">
+          Sign in
         </Link>
       </p>
     </div>

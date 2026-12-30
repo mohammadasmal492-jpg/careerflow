@@ -83,6 +83,12 @@ export function SiteHeader() {
             <ArrowUpRight size={16} aria-hidden="true" className="text-secondary" />
           </a>
           <Link
+            to="/login"
+            className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-heading hover:border-secondary hover:text-primary"
+          >
+            Sign in
+          </Link>
+          <Link
             to="/register"
             data-surface="primary"
             className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-surface hover:bg-primary-hover"
@@ -133,6 +139,15 @@ export function SiteHeader() {
                 <span>GitHub repository</span>
                 <ArrowUpRight size={16} aria-hidden="true" className="text-secondary" />
               </a>
+            </li>
+            <li className="pt-1">
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-heading hover:border-secondary hover:text-primary"
+              >
+                Sign in
+              </Link>
             </li>
             <li className="pt-1">
               <Link
