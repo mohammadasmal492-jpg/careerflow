@@ -1,5 +1,14 @@
 import { Router } from 'express';
 import {
+  createApplicationHistoryController,
+  createChangeStageController,
+  createCreateApplicationController,
+  createDeleteApplicationController,
+  createGetApplicationController,
+  createListApplicationsController,
+  createUpdateApplicationController,
+} from '../controllers/application.ts';
+import {
   createLoginController,
   createLogoutController,
   createRegisterController,
@@ -18,6 +27,10 @@ import {
   createUpdateProfileController,
 } from '../controllers/profile.ts';
 import { requireCsrf, requireSession } from '../middleware/auth.ts';
+import {
+  createApplicationService,
+  createPrismaApplicationRepository,
+} from '../services/application.ts';
 import { createPrismaUserRepository } from '../services/auth.ts';
 import {
   createPasswordResetService,
@@ -30,10 +43,18 @@ import {
   noopEmailChangeNotifier,
 } from '../services/profile.ts';
 import { createPrismaSessionRepository, createSessionService } from '../services/session.ts';
+import type { ApplicationRepository } from '../types/application.ts';
 import type { UserRepository } from '../types/auth.ts';
 import type { PasswordResetNotifier, PasswordResetRepository } from '../types/password-reset.ts';
 import type { EmailChangeNotifier, ProfileRepository } from '../types/profile.ts';
 import type { SessionRepository } from '../types/session.ts';
+import {
+  validateApplicationCreate,
+  validateApplicationIdParam,
+  validateApplicationListQuery,
+  validateApplicationPatch,
+  validateStageUpdate,
+} from '../validators/application.ts';
 import { validateLoginRequest, validateRegisterRequest } from '../validators/auth.ts';
 import { validateHealthRequest } from '../validators/health.ts';
 import {
@@ -54,6 +75,7 @@ export interface ApiDependencies {
   readonly passwordResetNotifier?: PasswordResetNotifier;
   readonly profileRepository?: ProfileRepository;
   readonly emailChangeNotifier?: EmailChangeNotifier;
+  readonly applicationRepository?: ApplicationRepository;
   readonly now?: () => Date;
   readonly secureCookies?: boolean;
 }
@@ -65,7 +87,9 @@ export function createApiRouter(deps: ApiDependencies = {}) {
   const passwordResetRepository =
     deps.passwordResetRepository ?? createPrismaPasswordResetRepository();
   const profileRepository = deps.profileRepository ?? createPrismaProfileRepository();
+  const applicationRepository = deps.applicationRepository ?? createPrismaApplicationRepository();
   const sessionService = createSessionService(sessionRepository, deps.now);
+  const applicationService = createApplicationService(applicationRepository, deps.now);
   const passwordResetService = createPasswordResetService(
     userRepository,
     passwordResetRepository,
@@ -206,6 +230,89 @@ export function createApiRouter(deps: ApiDependencies = {}) {
     requireCsrf,
     validateAccountDeletion,
     createAccountDeletionController(profileService, secureCookies),
+  );
+
+  router.get(
+    '/applications',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications';
+      next();
+    },
+    requireSession(sessionService),
+    validateApplicationListQuery,
+    createListApplicationsController(applicationService),
+  );
+
+  router.post(
+    '/applications',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateApplicationCreate,
+    createCreateApplicationController(applicationService),
+  );
+
+  router.get(
+    '/applications/:applicationId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications/:applicationId';
+      next();
+    },
+    requireSession(sessionService),
+    validateApplicationIdParam,
+    createGetApplicationController(applicationService),
+  );
+
+  router.patch(
+    '/applications/:applicationId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications/:applicationId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateApplicationIdParam,
+    validateApplicationPatch,
+    createUpdateApplicationController(applicationService),
+  );
+
+  router.delete(
+    '/applications/:applicationId',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications/:applicationId';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateApplicationIdParam,
+    createDeleteApplicationController(applicationService),
+  );
+
+  router.patch(
+    '/applications/:applicationId/stage',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications/:applicationId/stage';
+      next();
+    },
+    requireSession(sessionService),
+    requireCsrf,
+    validateApplicationIdParam,
+    validateStageUpdate,
+    createChangeStageController(applicationService),
+  );
+
+  router.get(
+    '/applications/:applicationId/history',
+    (_req, res, next) => {
+      res.locals.routeTemplate = '/api/v1/applications/:applicationId/history';
+      next();
+    },
+    requireSession(sessionService),
+    validateApplicationIdParam,
+    createApplicationHistoryController(applicationService),
   );
 
   return router;
