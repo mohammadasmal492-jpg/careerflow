@@ -5,14 +5,14 @@ Sprint 1 is the current planning sprint. Review the [product backlog](PRODUCT-BA
 | Sprint | Approved name | Dedicated branch | Tasks | Story points | Verified Done | Pending |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | Planning & Foundation | `sprint-01/planning-foundation` | 11 | 31 | 11 | 0 |
-| 2 | Authentication & Profile | `sprint-02/authentication-profile` | 6 | 26 | 0 | 6 |
+| 2 | Authentication & Profile | `sprint-02/authentication-profile` | 6 | 26 | 6 | 0 |
 | 3 | Application Management | `sprint-03/application-management` | 4 | 17 | 0 | 4 |
 | 4 | Dashboard & Interviews | `sprint-04/dashboard-interviews` | 4 | 20 | 0 | 4 |
 | 5 | Career Management | `sprint-05/career-management` | 5 | 21 | 0 | 5 |
 | 6 | Testing & Deployment | `sprint-06/testing-deployment` | 7 | 28 | 0 | 7 |
-| **Total** | | | **37** | **143** | **11** | **26** |
+| **Total** | | | **37** | **143** | **17** | **20** |
 
-**Status** · 0 Todo · 26 Backlog · 11 Done
+**Status** · 0 Todo · 20 Backlog · 17 Done
 
 ## Sprint 1 — Planning & Foundation
 
@@ -38,12 +38,12 @@ Students can manage their accounts and access a private workspace. CF-017 includ
 
 | ID | Task | Module | Priority | Points | Status | Depends on |
 | --- | --- | --- | --- | ---: | --- | --- |
-| [CF-012](PRODUCT-BACKLOG.md#cf-012) | Implement user registration | Authentication | High | 5 | Backlog | [CF-008](PRODUCT-BACKLOG.md#cf-008), [CF-009](PRODUCT-BACKLOG.md#cf-009), [CF-010](PRODUCT-BACKLOG.md#cf-010) |
-| [CF-013](PRODUCT-BACKLOG.md#cf-013) | Establish secure session handling | Authentication | High | 3 | Backlog | [CF-012](PRODUCT-BACKLOG.md#cf-012) |
-| [CF-014](PRODUCT-BACKLOG.md#cf-014) | Implement login and logout | Authentication | High | 5 | Backlog | [CF-013](PRODUCT-BACKLOG.md#cf-013) |
-| [CF-015](PRODUCT-BACKLOG.md#cf-015) | Protect private routes | Authentication | High | 3 | Backlog | [CF-014](PRODUCT-BACKLOG.md#cf-014) |
-| [CF-016](PRODUCT-BACKLOG.md#cf-016) | Implement password reset | Authentication | High | 5 | Backlog | [CF-013](PRODUCT-BACKLOG.md#cf-013) |
-| [CF-017](PRODUCT-BACKLOG.md#cf-017) | Implement user profile management | Profile | Medium | 5 | Backlog | [CF-015](PRODUCT-BACKLOG.md#cf-015) |
+| [CF-012](PRODUCT-BACKLOG.md#cf-012) | Implement user registration | Authentication | High | 5 | Done | [CF-008](PRODUCT-BACKLOG.md#cf-008), [CF-009](PRODUCT-BACKLOG.md#cf-009), [CF-010](PRODUCT-BACKLOG.md#cf-010) |
+| [CF-013](PRODUCT-BACKLOG.md#cf-013) | Establish secure session handling | Authentication | High | 3 | Done | [CF-012](PRODUCT-BACKLOG.md#cf-012) |
+| [CF-014](PRODUCT-BACKLOG.md#cf-014) | Implement login and logout | Authentication | High | 5 | Done | [CF-013](PRODUCT-BACKLOG.md#cf-013) |
+| [CF-015](PRODUCT-BACKLOG.md#cf-015) | Protect private routes | Authentication | High | 3 | Done | [CF-014](PRODUCT-BACKLOG.md#cf-014) |
+| [CF-016](PRODUCT-BACKLOG.md#cf-016) | Implement password reset | Authentication | High | 5 | Done | [CF-013](PRODUCT-BACKLOG.md#cf-013) |
+| [CF-017](PRODUCT-BACKLOG.md#cf-017) | Implement user profile management | Profile | Medium | 5 | Done | [CF-015](PRODUCT-BACKLOG.md#cf-015) |
 
 ## Sprint 3 — Application Management
 
