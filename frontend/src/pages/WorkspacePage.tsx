@@ -1,4 +1,4 @@
-import { Briefcase, Calendar } from 'lucide-react';
+import { Award, Briefcase, Calendar, CheckCircle2, Plus, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { WorkspaceLayout } from '../layouts/WorkspaceLayout';
@@ -76,7 +76,7 @@ export function WorkspacePage() {
 
   return (
     <WorkspaceLayout>
-      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-heading">Dashboard</h1>
           <p className="mt-1 text-sm text-secondary">
@@ -84,50 +84,62 @@ export function WorkspacePage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-end gap-2">
-          <div>
-            <label htmlFor="stats-from" className="block text-xs font-semibold text-secondary">
-              Applied from
-            </label>
-            <input
-              id="stats-from"
-              type="date"
-              value={fromDate}
-              onChange={(event) => setFromDate(event.target.value)}
-              className="mt-1 min-h-11 rounded-lg border border-secondary bg-surface px-3 text-sm"
-            />
-          </div>
-          <div>
-            <label htmlFor="stats-to" className="block text-xs font-semibold text-secondary">
-              Applied to
-            </label>
-            <input
-              id="stats-to"
-              type="date"
-              value={toDate}
-              onChange={(event) => setToDate(event.target.value)}
-              className="mt-1 min-h-11 rounded-lg border border-secondary bg-surface px-3 text-sm"
-            />
-          </div>
-          {(fromDate || toDate) && (
-            <button
-              type="button"
-              onClick={() => {
-                setFromDate('');
-                setToDate('');
-              }}
-              className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-3.5 text-sm font-semibold text-heading"
-            >
-              Clear dates
-            </button>
-          )}
-        </div>
+        <Link
+          to="/applications"
+          data-surface="primary"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-surface shadow-sm shadow-primary/25 transition-all hover:bg-primary-hover"
+        >
+          <Plus size={16} aria-hidden="true" />
+          <span>Add application</span>
+        </Link>
       </div>
+
+      <section
+        aria-label="Filter dashboard by applied date"
+        className="mt-6 flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)]"
+      >
+        <div>
+          <label htmlFor="stats-from" className="block text-xs font-semibold text-secondary">
+            Applied from
+          </label>
+          <input
+            id="stats-from"
+            type="date"
+            value={fromDate}
+            onChange={(event) => setFromDate(event.target.value)}
+            className="mt-1 min-h-11 rounded-xl border border-border bg-background px-3 text-sm text-heading"
+          />
+        </div>
+        <div>
+          <label htmlFor="stats-to" className="block text-xs font-semibold text-secondary">
+            Applied to
+          </label>
+          <input
+            id="stats-to"
+            type="date"
+            value={toDate}
+            onChange={(event) => setToDate(event.target.value)}
+            className="mt-1 min-h-11 rounded-xl border border-border bg-background px-3 text-sm text-heading"
+          />
+        </div>
+        {(fromDate || toDate) && (
+          <button
+            type="button"
+            onClick={() => {
+              setFromDate('');
+              setToDate('');
+            }}
+            className="inline-flex min-h-11 items-center rounded-xl border border-border bg-background px-4 text-sm font-semibold text-heading hover:border-secondary"
+          >
+            Clear dates
+          </button>
+        )}
+      </section>
 
       {errorMessage && (
         <div
           role="alert"
-          className="mt-5 flex items-center justify-between gap-4 rounded-lg bg-[#FEE2E2] px-4 py-3 text-sm font-medium text-[#991B1B]"
+          className="mt-5 flex items-center justify-between gap-4 rounded-xl bg-[#FEE2E2] px-4 py-3 text-sm font-medium text-[#991B1B]"
         >
           <span>{errorMessage}</span>
           <button
@@ -146,35 +158,76 @@ export function WorkspacePage() {
         </p>
       ) : stats ? (
         <>
-          <dl className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            <div className="rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
-              <dt className="text-xs font-semibold text-secondary uppercase">Total applications</dt>
-              <dd className="mt-2 text-3xl font-bold text-heading">{stats.total}</dd>
+          <dl className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all hover:border-primary/30">
+              <div className="flex items-center justify-between">
+                <dt className="text-xs font-bold tracking-wide text-secondary uppercase">
+                  Total applications
+                </dt>
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-soft text-primary"
+                >
+                  <Briefcase size={18} />
+                </span>
+              </div>
+              <dd className="mt-3 text-3xl font-bold text-heading">{stats.total}</dd>
             </div>
-            <div className="rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
-              <dt className="text-xs font-semibold text-secondary uppercase">Shortlisted</dt>
-              <dd className="mt-2 text-3xl font-bold text-heading">{stats.byStage.SHORTLISTED}</dd>
+
+            <div className="rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all hover:border-primary/30">
+              <div className="flex items-center justify-between">
+                <dt className="text-xs font-bold tracking-wide text-secondary uppercase">
+                  Shortlisted
+                </dt>
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-warning-bg text-warning-text"
+                >
+                  <Sparkles size={18} />
+                </span>
+              </div>
+              <dd className="mt-3 text-3xl font-bold text-heading">{stats.byStage.SHORTLISTED}</dd>
             </div>
-            <div className="rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
-              <dt className="text-xs font-semibold text-secondary uppercase">
-                Interview scheduled
-              </dt>
-              <dd className="mt-2 text-3xl font-bold text-heading">
+
+            <div className="rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all hover:border-primary/30">
+              <div className="flex items-center justify-between">
+                <dt className="text-xs font-bold tracking-wide text-secondary uppercase">
+                  Interview scheduled
+                </dt>
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-success-bg text-success-text"
+                >
+                  <CheckCircle2 size={18} />
+                </span>
+              </div>
+              <dd className="mt-3 text-3xl font-bold text-heading">
                 {stats.byStage.INTERVIEW_SCHEDULED}
               </dd>
             </div>
-            <div className="rounded-xl border border-border bg-surface p-5 shadow-[var(--shadow-card)]">
-              <dt className="text-xs font-semibold text-secondary uppercase">Offers received</dt>
-              <dd className="mt-2 text-3xl font-bold text-primary">
+
+            <div className="rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all hover:border-primary/30">
+              <div className="flex items-center justify-between">
+                <dt className="text-xs font-bold tracking-wide text-secondary uppercase">
+                  Offers received
+                </dt>
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-soft text-primary"
+                >
+                  <Award size={18} />
+                </span>
+              </div>
+              <dd className="mt-3 text-3xl font-bold text-primary">
                 {stats.byStage.OFFER_RECEIVED}
               </dd>
             </div>
           </dl>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section
               aria-labelledby="stage-breakdown-heading"
-              className="rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]"
+              className="rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]"
             >
               <div className="flex items-center justify-between gap-2">
                 <h2 id="stage-breakdown-heading" className="text-lg font-bold text-heading">
@@ -189,31 +242,33 @@ export function WorkspacePage() {
               </div>
 
               {stats.total === 0 ? (
-                <div className="mt-6 text-center">
+                <div className="mt-8 rounded-xl bg-background/70 p-6 text-center">
                   <Briefcase size={24} aria-hidden="true" className="mx-auto text-secondary" />
-                  <p className="mt-2 text-sm text-secondary">No applications in this range yet.</p>
+                  <p className="mt-2 text-sm font-medium text-secondary">
+                    No applications in this range yet.
+                  </p>
                 </div>
               ) : (
-                <ul className="mt-5 space-y-3">
+                <ul className="mt-5 space-y-3.5">
                   {APPLICATION_STAGES.map((stage) => {
                     const count = stats.byStage[stage];
                     const widthPct = Math.round((count / maxStageCount) * 100);
                     return (
-                      <li key={stage} className="space-y-1">
+                      <li key={stage} className="space-y-1.5">
                         <div className="flex items-center justify-between text-sm">
                           <span
-                            className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-semibold ${STAGE_BADGE_CLASSES[stage]}`}
+                            className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${STAGE_BADGE_CLASSES[stage]}`}
                           >
                             {STAGE_LABELS[stage]}
                           </span>
-                          <span className="font-semibold text-heading">{count}</span>
+                          <span className="font-bold text-heading">{count}</span>
                         </div>
                         <div
                           aria-hidden="true"
                           className="h-2 w-full overflow-hidden rounded-full bg-background"
                         >
                           <div
-                            className="h-full rounded-full bg-primary"
+                            className="h-full rounded-full bg-gradient-to-r from-primary to-[#7C3AED] transition-all"
                             style={{ width: `${widthPct}%` }}
                           />
                         </div>
@@ -226,7 +281,7 @@ export function WorkspacePage() {
 
             <section
               aria-labelledby="upcoming-interviews-heading"
-              className="rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]"
+              className="rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]"
             >
               <div className="flex items-center justify-between gap-2">
                 <h2 id="upcoming-interviews-heading" className="text-lg font-bold text-heading">
@@ -241,18 +296,20 @@ export function WorkspacePage() {
               </div>
 
               {upcomingInterviews.length === 0 ? (
-                <div className="mt-6 text-center">
+                <div className="mt-8 rounded-xl bg-background/70 p-6 text-center">
                   <Calendar size={24} aria-hidden="true" className="mx-auto text-secondary" />
-                  <p className="mt-2 text-sm text-secondary">No scheduled interviews yet.</p>
+                  <p className="mt-2 text-sm font-medium text-secondary">
+                    No scheduled interviews yet.
+                  </p>
                 </div>
               ) : (
                 <ul className="mt-4 divide-y divide-border">
                   {upcomingInterviews.map((item) => (
-                    <li key={item.id} className="py-3">
+                    <li key={item.id} className="py-3.5">
                       <p className="text-xs font-semibold text-primary">
                         {new Date(item.scheduledAt).toLocaleString()}
                       </p>
-                      <p className="mt-0.5 text-sm font-semibold text-heading">
+                      <p className="mt-0.5 text-sm font-bold text-heading">
                         {item.role} — {item.company}
                       </p>
                       <Link
