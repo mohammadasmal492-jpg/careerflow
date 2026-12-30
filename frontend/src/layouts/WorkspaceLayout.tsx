@@ -5,8 +5,9 @@ import { BrandMark } from '../components/BrandMark';
 import { useAuth } from '../context/AuthContext';
 
 const WORKSPACE_LINKS = [
-  { label: 'Workspace', to: '/workspace' },
+  { label: 'Dashboard', to: '/workspace' },
   { label: 'Applications', to: '/applications' },
+  { label: 'Interviews', to: '/interviews' },
   { label: 'Profile', to: '/profile' },
 ] as const;
 
