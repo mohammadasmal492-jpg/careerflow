@@ -7,6 +7,7 @@ import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ProfilePage } from './pages/ProfilePage';
 import { RegisterPage } from './pages/RegisterPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { WorkspacePage } from './pages/WorkspacePage';
@@ -24,6 +25,7 @@ export function AppRoutes() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/workspace" element={<WorkspacePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route element={<FoundationLayout />}>
           <Route path="*" element={<NotFoundPage />} />

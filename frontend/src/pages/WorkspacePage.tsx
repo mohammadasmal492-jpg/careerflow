@@ -16,13 +16,23 @@ export function WorkspacePage() {
     <div className="min-h-screen bg-background text-heading">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex min-h-[72px] max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
-          <Link
-            to="/workspace"
-            className="inline-flex min-h-11 items-center gap-2.5 rounded-lg text-xl font-bold tracking-tight text-heading"
-          >
-            <BrandMark size={32} />
-            <span>CareerFlow</span>
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              to="/workspace"
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-lg text-xl font-bold tracking-tight text-heading"
+            >
+              <BrandMark size={32} />
+              <span>CareerFlow</span>
+            </Link>
+            <nav aria-label="Workspace" className="flex items-center gap-4 text-sm font-semibold">
+              <Link to="/workspace" aria-current="page" className="text-primary">
+                Workspace
+              </Link>
+              <Link to="/profile" className="text-secondary hover:text-primary">
+                Profile
+              </Link>
+            </nav>
+          </div>
 
           <div className="flex items-center gap-3">
             {session && (

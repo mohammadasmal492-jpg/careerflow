@@ -89,6 +89,10 @@ describe('CareerFlow public routes', () => {
     expect(workspace).toContain('Checking your session');
     expect(workspace).not.toContain('Signed in as');
 
+    const profile = renderRoute('/profile');
+    expect(profile).toContain('Checking your session');
+    expect(profile).not.toContain('Delete my account');
+
     expect(sanitizeReturnPath('/workspace')).toBe('/workspace');
     expect(sanitizeReturnPath('/profile?tab=security')).toBe('/profile?tab=security');
     expect(sanitizeReturnPath('https://evil.example/phish')).toBe('/workspace');
