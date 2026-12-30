@@ -232,7 +232,10 @@ export function ProfilePage() {
               <BrandMark size={32} />
               <span>CareerFlow</span>
             </Link>
-            <nav aria-label="Workspace" className="flex items-center gap-4 text-sm font-semibold">
+            <nav
+              aria-label="Workspace"
+              className="flex flex-wrap items-center gap-4 text-sm font-semibold"
+            >
               <Link to="/workspace" className="text-secondary hover:text-primary">
                 Dashboard
               </Link>
@@ -241,6 +244,12 @@ export function ProfilePage() {
               </Link>
               <Link to="/interviews" className="text-secondary hover:text-primary">
                 Interviews
+              </Link>
+              <Link to="/career" className="text-secondary hover:text-primary">
+                Career
+              </Link>
+              <Link to="/reminders" className="text-secondary hover:text-primary">
+                Reminders
               </Link>
               <Link to="/profile" aria-current="page" className="text-primary">
                 Profile
