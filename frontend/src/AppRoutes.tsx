@@ -1,11 +1,14 @@
 import { Route, Routes } from 'react-router';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { AuthLayout } from './layouts/AuthLayout';
 import { FoundationLayout } from './layouts/FoundationLayout';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { WorkspacePage } from './pages/WorkspacePage';
 
 export function AppRoutes() {
@@ -16,8 +19,12 @@ export function AppRoutes() {
         <Route element={<AuthLayout />}>
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
         </Route>
-        <Route path="/workspace" element={<WorkspacePage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/workspace" element={<WorkspacePage />} />
+        </Route>
         <Route element={<FoundationLayout />}>
           <Route path="*" element={<NotFoundPage />} />
         </Route>

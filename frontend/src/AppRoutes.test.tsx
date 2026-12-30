@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it } from 'vitest';
 import { AppRoutes } from './AppRoutes';
+import { sanitizeReturnPath } from './utils/safe-return';
 
 function renderRoute(path: string) {
   return renderToStaticMarkup(
@@ -71,6 +72,28 @@ describe('CareerFlow public routes', () => {
     expect(markup).toContain('type="email"');
     expect(markup).toContain('autoComplete="current-password"');
     expect(markup).toContain('Create an account');
+  });
+
+  it('renders password recovery routes at /forgot-password and /reset-password', () => {
+    const forgot = renderRoute('/forgot-password');
+    expect(forgot).toContain('Reset your password');
+    expect(forgot).toContain('15 minutes');
+
+    const reset = renderRoute('/reset-password?token=synthetic-token');
+    expect(reset).toContain('Choose a new password');
+    expect(reset).toContain('Use at least 12 characters.');
+  });
+
+  it('guards /workspace until a session is verified and restricts return paths to in-app routes', () => {
+    const workspace = renderRoute('/workspace');
+    expect(workspace).toContain('Checking your session');
+    expect(workspace).not.toContain('Signed in as');
+
+    expect(sanitizeReturnPath('/workspace')).toBe('/workspace');
+    expect(sanitizeReturnPath('/profile?tab=security')).toBe('/profile?tab=security');
+    expect(sanitizeReturnPath('https://evil.example/phish')).toBe('/workspace');
+    expect(sanitizeReturnPath('//evil.example/phish')).toBe('/workspace');
+    expect(sanitizeReturnPath('/login')).toBe('/workspace');
   });
 
   it('shows a link home for an unknown route', () => {

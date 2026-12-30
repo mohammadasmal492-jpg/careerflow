@@ -1,6 +1,7 @@
 import { type FormEvent, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { type SessionData, useAuth } from '../context/AuthContext';
+import { sanitizeReturnPath } from '../utils/safe-return';
 
 interface LoginErrorPayload {
   error?: {
@@ -11,6 +12,7 @@ interface LoginErrorPayload {
 
 export function LoginPage() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { setSession } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -40,7 +42,8 @@ export function LoginPage() {
         const body = (await response.json()) as { data?: SessionData };
         if (body.data) {
           setSession(body.data);
-          void navigate('/workspace', { replace: true });
+          const destination = sanitizeReturnPath(searchParams.get('returnTo'));
+          void navigate(destination, { replace: true });
           return;
         }
       }
@@ -89,9 +92,17 @@ export function LoginPage() {
         </div>
 
         <div>
-          <label htmlFor="login-password" className="block text-sm font-semibold text-heading">
-            Password
-          </label>
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="login-password" className="block text-sm font-semibold text-heading">
+              Password
+            </label>
+            <Link
+              to="/forgot-password"
+              className="text-sm font-semibold text-primary underline underline-offset-4"
+            >
+              Forgot password?
+            </Link>
+          </div>
           <input
             id="login-password"
             name="password"
