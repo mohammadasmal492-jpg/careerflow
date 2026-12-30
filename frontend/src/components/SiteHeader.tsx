@@ -1,5 +1,6 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { BrandMark } from './BrandMark';
 
 export const REPOSITORY_URL = 'https://github.com/mohammadasmal492-jpg/careerflow';
@@ -72,14 +73,29 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <a
-          href={REPOSITORY_URL}
-          aria-label="CareerFlow GitHub repository"
-          className="hidden min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-heading hover:border-secondary hover:text-primary md:inline-flex"
-        >
-          <span>GitHub repository</span>
-          <ArrowUpRight size={16} aria-hidden="true" className="text-secondary" />
-        </a>
+        <div className="hidden items-center gap-3 md:flex">
+          <a
+            href={REPOSITORY_URL}
+            aria-label="CareerFlow GitHub repository"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-heading hover:border-secondary hover:text-primary"
+          >
+            <span>GitHub repository</span>
+            <ArrowUpRight size={16} aria-hidden="true" className="text-secondary" />
+          </a>
+          <Link
+            to="/login"
+            className="inline-flex min-h-11 items-center rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-heading hover:border-secondary hover:text-primary"
+          >
+            Sign in
+          </Link>
+          <Link
+            to="/register"
+            data-surface="primary"
+            className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-surface hover:bg-primary-hover"
+          >
+            Create account
+          </Link>
+        </div>
 
         <button
           ref={toggleRef}
@@ -123,6 +139,25 @@ export function SiteHeader() {
                 <span>GitHub repository</span>
                 <ArrowUpRight size={16} aria-hidden="true" className="text-secondary" />
               </a>
+            </li>
+            <li className="pt-1">
+              <Link
+                to="/login"
+                onClick={() => setMenuOpen(false)}
+                className="flex min-h-11 items-center justify-center rounded-lg border border-border bg-surface px-3 text-sm font-semibold text-heading hover:border-secondary hover:text-primary"
+              >
+                Sign in
+              </Link>
+            </li>
+            <li className="pt-1">
+              <Link
+                to="/register"
+                onClick={() => setMenuOpen(false)}
+                data-surface="primary"
+                className="flex min-h-11 items-center justify-center rounded-lg bg-primary px-3 text-sm font-semibold text-surface hover:bg-primary-hover"
+              >
+                Create account
+              </Link>
             </li>
           </ul>
         </nav>
