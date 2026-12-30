@@ -8,11 +8,11 @@ Sprint 1 is the current planning sprint. Review the [product backlog](PRODUCT-BA
 | 2 | Authentication & Profile | `sprint-02/authentication-profile` | 6 | 26 | 6 | 0 |
 | 3 | Application Management | `sprint-03/application-management` | 4 | 17 | 4 | 0 |
 | 4 | Dashboard & Interviews | `sprint-04/dashboard-interviews` | 4 | 20 | 4 | 0 |
-| 5 | Career Management | `sprint-05/career-management` | 5 | 21 | 0 | 5 |
+| 5 | Career Management | `sprint-05/career-management` | 5 | 21 | 5 | 0 |
 | 6 | Testing & Deployment | `sprint-06/testing-deployment` | 7 | 28 | 0 | 7 |
-| **Total** | | | **37** | **143** | **25** | **12** |
+| **Total** | | | **37** | **143** | **30** | **7** |
 
-**Status** · 0 Todo · 12 Backlog · 25 Done
+**Status** · 0 Todo · 7 Backlog · 30 Done
 
 ## Sprint 1 — Planning & Foundation
 
@@ -73,11 +73,11 @@ Students can organize career development and personalize their workspace.
 
 | ID | Task | Module | Priority | Points | Status | Depends on |
 | --- | --- | --- | --- | ---: | --- | --- |
-| [CF-026](PRODUCT-BACKLOG.md#cf-026) | Manage profile skills | Skills | Medium | 3 | Backlog | [CF-017](PRODUCT-BACKLOG.md#cf-017) |
-| [CF-027](PRODUCT-BACKLOG.md#cf-027) | Manage career goals | Career Goals | Medium | 5 | Backlog | [CF-017](PRODUCT-BACKLOG.md#cf-017) |
-| [CF-028](PRODUCT-BACKLOG.md#cf-028) | Implement secure CV uploads | CV Management | High | 5 | Backlog | [CF-017](PRODUCT-BACKLOG.md#cf-017) |
-| [CF-029](PRODUCT-BACKLOG.md#cf-029) | Implement application reminders | Reminders | High | 5 | Backlog | [CF-021](PRODUCT-BACKLOG.md#cf-021) |
-| [CF-030](PRODUCT-BACKLOG.md#cf-030) | Implement light and dark mode | Accessibility | Medium | 3 | Backlog | [CF-023](PRODUCT-BACKLOG.md#cf-023), [CF-025](PRODUCT-BACKLOG.md#cf-025) |
+| [CF-026](PRODUCT-BACKLOG.md#cf-026) | Manage profile skills | Skills | Medium | 3 | Done | [CF-017](PRODUCT-BACKLOG.md#cf-017) |
+| [CF-027](PRODUCT-BACKLOG.md#cf-027) | Manage career goals | Career Goals | Medium | 5 | Done | [CF-017](PRODUCT-BACKLOG.md#cf-017) |
+| [CF-028](PRODUCT-BACKLOG.md#cf-028) | Implement secure CV uploads | CV Management | High | 5 | Done | [CF-017](PRODUCT-BACKLOG.md#cf-017) |
+| [CF-029](PRODUCT-BACKLOG.md#cf-029) | Implement application reminders | Reminders | High | 5 | Done | [CF-021](PRODUCT-BACKLOG.md#cf-021) |
+| [CF-030](PRODUCT-BACKLOG.md#cf-030) | Implement light and dark mode | Accessibility | Medium | 3 | Done | [CF-023](PRODUCT-BACKLOG.md#cf-023), [CF-025](PRODUCT-BACKLOG.md#cf-025) |
 
 ## Sprint 6 — Testing & Deployment
 
