@@ -1,0 +1,222 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "./generated"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ApplicationStage {
+  SAVED
+  APPLIED
+  SHORTLISTED
+  INTERVIEW_SCHEDULED
+  OFFER_RECEIVED
+  REJECTED
+  WITHDRAWN
+
+  @@map("application_stage")
+}
+
+enum GoalStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+
+  @@map("goal_status")
+}
+
+enum DocumentState {
+  PENDING
+  ACTIVE
+
+  @@map("document_state")
+}
+
+model User {
+  id                  String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  emailNormalized     String               @unique @map("email_normalized")
+  passwordHash        String               @map("password_hash")
+  name                String?
+  university          String?
+  degree              String?
+  careerInterests     String?              @map("career_interests")
+  timeZone            String               @default("Asia/Colombo") @map("time_zone")
+  createdAt           DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt           DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
+  emailChangeTokens   EmailChangeToken[]
+  applications        Application[]
+  skills              Skill[]
+  careerGoals         CareerGoal[]
+  documents           Document[]
+
+  @@map("users")
+}
+
+model Session {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  tokenDigest Bytes     @unique @map("token_digest")
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt  DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt   DateTime? @map("revoked_at") @db.Timestamptz(3)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId], map: "sessions_user_id_idx")
+  @@index([expiresAt], map: "sessions_expires_at_idx")
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String    @map("user_id") @db.Uuid
+  tokenDigest   Bytes     @unique @map("token_digest")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt     DateTime  @map("expires_at") @db.Timestamptz(3)
+  consumedAt    DateTime? @map("consumed_at") @db.Timestamptz(3)
+  invalidatedAt DateTime? @map("invalidated_at") @db.Timestamptz(3)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId], map: "password_reset_tokens_user_id_idx")
+  @@index([expiresAt], map: "password_reset_tokens_expires_at_idx")
+  @@map("password_reset_tokens")
+}
+
+model EmailChangeToken {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId             String    @map("user_id") @db.Uuid
+  newEmailNormalized String    @map("new_email_normalized")
+  tokenDigest        Bytes     @unique @map("token_digest")
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  expiresAt          DateTime  @map("expires_at") @db.Timestamptz(3)
+  consumedAt         DateTime? @map("consumed_at") @db.Timestamptz(3)
+  invalidatedAt      DateTime? @map("invalidated_at") @db.Timestamptz(3)
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId], map: "email_change_tokens_user_id_idx")
+  @@index([expiresAt], map: "email_change_tokens_expires_at_idx")
+  @@map("email_change_tokens")
+}
+
+model Application {
+  id             String                     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String                     @map("user_id") @db.Uuid
+  company        String
+  role           String
+  appliedDate    DateTime?                  @map("applied_date") @db.Date
+  opportunityUrl String?                    @map("opportunity_url")
+  notes          String?
+  stage          ApplicationStage           @default(SAVED)
+  createdAt      DateTime                   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime                   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user           User                       @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  statusHistory  ApplicationStatusHistory[]
+  interviews     Interview[]
+  notifications  Notification[]
+
+  @@index([userId, appliedDate(sort: Desc), id(sort: Desc)], map: "applications_user_id_applied_date_id_idx")
+  @@index([userId, stage, appliedDate(sort: Desc), id(sort: Desc)], map: "applications_user_id_stage_applied_date_id_idx")
+  @@map("applications")
+}
+
+model ApplicationStatusHistory {
+  id            String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  applicationId String            @map("application_id") @db.Uuid
+  fromStage     ApplicationStage? @map("from_stage")
+  toStage       ApplicationStage  @map("to_stage")
+  changedAt     DateTime          @default(now()) @map("changed_at") @db.Timestamptz(3)
+  application   Application       @relation(fields: [applicationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([applicationId, changedAt(sort: Desc), id(sort: Desc)], map: "application_status_history_application_id_changed_at_id_idx")
+  @@map("application_status_history")
+}
+
+model Interview {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  applicationId String      @map("application_id") @db.Uuid
+  scheduledAt   DateTime    @map("scheduled_at") @db.Timestamptz(3)
+  notes         String?
+  canceledAt    DateTime?   @map("canceled_at") @db.Timestamptz(3)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([applicationId], map: "interviews_application_id_idx")
+  @@map("interviews")
+}
+
+model Skill {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  name           String
+  normalizedName String   @map("normalized_name")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([userId, normalizedName], map: "skills_user_id_normalized_name_key")
+  @@map("skills")
+}
+
+model CareerGoal {
+  id         String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String     @map("user_id") @db.Uuid
+  title      String
+  targetDate DateTime   @map("target_date") @db.Date
+  status     GoalStatus
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime   @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId, targetDate, id], map: "career_goals_user_id_target_date_id_idx")
+  @@map("career_goals")
+}
+
+model Document {
+  id               String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId           String        @map("user_id") @db.Uuid
+  storageKey       String        @unique @map("storage_key")
+  displayName      String        @map("display_name")
+  mediaType        String        @default("application/pdf") @map("media_type")
+  sizeBytes        Int           @map("size_bytes")
+  state            DocumentState @default(PENDING)
+  uploadDeadlineAt DateTime      @map("upload_deadline_at") @db.Timestamptz(3)
+  createdAt        DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  uploadedAt       DateTime?     @map("uploaded_at") @db.Timestamptz(3)
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId, createdAt(sort: Desc), id(sort: Desc)], map: "documents_user_id_created_at_id_idx")
+  @@map("documents")
+}
+
+model Notification {
+  id            String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  applicationId String      @map("application_id") @db.Uuid
+  message       String
+  dueDate       DateTime    @map("due_date") @db.Date
+  completedAt   DateTime?   @map("completed_at") @db.Timestamptz(3)
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime    @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  application   Application @relation(fields: [applicationId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([applicationId, dueDate, id], map: "notifications_application_id_due_date_id_idx")
+  @@map("notifications")
+}
+
+model DocumentPurgeJob {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  storageKey    String    @unique @map("storage_key")
+  queuedAt      DateTime  @default(now()) @map("queued_at") @db.Timestamptz(3)
+  nextAttemptAt DateTime  @default(now()) @map("next_attempt_at") @db.Timestamptz(3)
+  attempts      Int       @default(0)
+  leasedUntil   DateTime? @map("leased_until") @db.Timestamptz(3)
+
+  @@index([nextAttemptAt, id], map: "document_purge_jobs_next_attempt_at_id_idx")
+  @@map("document_purge_jobs")
+}

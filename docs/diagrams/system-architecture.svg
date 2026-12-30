@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="669" viewBox="0 0 1160 669" role="img" aria-labelledby="title description">
+  <title id="title">CareerFlow system architecture</title>
+  <desc id="description">Three tiers with a same-origin HTTPS boundary and provisionally selected external services.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4F46E5"/></marker>
+  </defs>
+  <path d="M0 0H1160V669H0z" fill="#F8FAFC"/>
+  <g font-family="Inter, Segoe UI, system-ui, sans-serif">
+    <text x="36" y="49" font-size="30" font-weight="700" fill="#0F172A" text-anchor="start">CareerFlow system architecture</text>
+    <text x="36" y="79" font-size="15" font-weight="400" fill="#475569" text-anchor="start">Three tiers with a same-origin HTTPS boundary and provisionally selected external services.</text>
+    <text x="36" y="126" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">PRESENTATION</text>
+    <text x="419" y="126" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">APPLICATION</text>
+    <text x="849" y="126" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">DATA</text>
+    <g id="browser"><rect x="36" y="150" width="235" height="125" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/><text x="52" y="179" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Web browser</text><text x="52" y="204" font-size="14" font-weight="400" fill="#475569" text-anchor="start">React, TypeScript, Vite</text><text x="52" y="225" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Tailwind CSS and UI state</text><text x="52" y="246" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Public page and private workspace</text></g>
+    <g id="edge"><rect x="36" y="338" width="235" height="117" rx="12" fill="#EEF2FF" stroke="#CBD5E1"/><text x="52" y="367" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">TLS edge</text><text x="52" y="392" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Static client assets</text><text x="52" y="413" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Routes /api/v1 to Express</text></g>
+    <g id="api"><rect x="419" y="185" width="285" height="147" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/><text x="435" y="214" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Express API</text><text x="435" y="239" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Node.js and TypeScript</text><text x="435" y="260" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Session, CSRF and input validation</text><text x="435" y="281" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Controller → service → data access</text></g>
+    <g id="worker"><rect x="419" y="409" width="285" height="117" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/><text x="435" y="438" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Cleanup worker</text><text x="435" y="463" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Claims durable purge jobs</text><text x="435" y="484" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Retries private object deletion</text></g>
+    <g id="postgres"><rect x="849" y="147" width="275" height="117" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/><text x="865" y="176" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">PostgreSQL</text><text x="865" y="201" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Prisma data access</text><text x="865" y="222" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Relational records, sessions, jobs</text></g>
+    <g id="storage"><rect x="849" y="317" width="275" height="117" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/><text x="865" y="346" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Private CV storage</text><text x="865" y="371" font-size="14" font-weight="400" fill="#475569" text-anchor="start">PDF objects through adapters</text><text x="865" y="392" font-size="14" font-weight="400" fill="#475569" text-anchor="start">No browser-facing object URLs</text></g>
+    <g id="recovery"><rect x="849" y="500" width="275" height="117" rx="12" fill="#EEF2FF" stroke="#CBD5E1"/><text x="865" y="529" font-size="17" font-weight="700" fill="#0F172A" text-anchor="start">Recovery provider</text><text x="865" y="554" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Reset delivery adapter</text><text x="865" y="575" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Provider selection pending</text></g>
+    <path d="M154 275 L154 338" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="170" y="306" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="start">HTTPS</text>
+    <path d="M271 384 L336 384 L336 258 L419 258" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="284" y="372" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="start">same origin</text>
+    <path d="M704 222 L761 222 L761 206 L849 206" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="725" y="197" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="start">Prisma</text>
+    <path d="M704 272 L776 272 L776 362 L849 362" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="785" y="347" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="start">file I/O</text>
+    <path d="M704 469 L796 469 L796 408 L849 408" fill="none" stroke="#4F46E5" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="718" y="457" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="start">purge</text>
+    <path d="M704 443 L735 443 L735 245 L849 245" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <text x="742" y="236" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="start">claim jobs</text>
+    <path d="M674 332 L674 360 L714 360 L714 552 L849 552" fill="none" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+    <text x="730" y="539" font-size="13" font-weight="600" fill="#4F46E5" text-anchor="start">recovery delivery</text>
+    <text x="36" y="640" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Dashed arrows indicate background coordination or external recovery delivery.</text>
+  </g>
+</svg>
