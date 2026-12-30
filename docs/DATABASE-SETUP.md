@@ -94,4 +94,4 @@ The initial migration creates the physical schema only. Authentication, applicat
 
 ## Verification record
 
-CF-009 checks passed on 2 December 2026. Both direct and Vite-proxied health checks returned HTTP 200 and the same service response. CF-010 PostgreSQL service, Prisma CLI validation, client generation, migration application, and connectivity remain pending in the inspected workspace.
+CF-009 checks passed on 2 December 2026. Both direct and Vite-proxied health checks returned HTTP 200 and the same service response. CF-010 checks passed on 30 December 2026 on PostgreSQL 17 and Prisma 7.10.0: `db:validate`, `db:generate`, `db:migrate` (`20261202000000_initial`), `db:status`, `db:check` (12 baseline tables verified), and backend `typecheck`, `lint`, `format:check`, `test`, and `build` all succeeded.

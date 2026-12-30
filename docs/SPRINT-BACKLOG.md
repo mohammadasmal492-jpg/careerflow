@@ -4,15 +4,15 @@ Sprint 1 is the current planning sprint. Review the [product backlog](PRODUCT-BA
 
 | Sprint | Approved name | Dedicated branch | Tasks | Story points | Verified Done | Pending |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | Planning & Foundation | `sprint-01/planning-foundation` | 11 | 31 | 0 | 11 |
+| 1 | Planning & Foundation | `sprint-01/planning-foundation` | 11 | 31 | 11 | 0 |
 | 2 | Authentication & Profile | `sprint-02/authentication-profile` | 6 | 26 | 0 | 6 |
 | 3 | Application Management | `sprint-03/application-management` | 4 | 17 | 0 | 4 |
 | 4 | Dashboard & Interviews | `sprint-04/dashboard-interviews` | 4 | 20 | 0 | 4 |
 | 5 | Career Management | `sprint-05/career-management` | 5 | 21 | 0 | 5 |
 | 6 | Testing & Deployment | `sprint-06/testing-deployment` | 7 | 28 | 0 | 7 |
-| **Total** | | | **37** | **143** | **0** | **37** |
+| **Total** | | | **37** | **143** | **11** | **26** |
 
-**Status** · 11 Todo · 26 Backlog · 0 Done
+**Status** · 0 Todo · 26 Backlog · 11 Done
 
 ## Sprint 1 — Planning & Foundation
 
@@ -20,17 +20,17 @@ Establish the approved requirements and design, initialize the stack, and delive
 
 | ID | Task | Module | Priority | Points | Status | Depends on |
 | --- | --- | --- | --- | ---: | --- | --- |
-| [CF-001](PRODUCT-BACKLOG.md#cf-001) | Create GitHub repository | Project Planning | High | 1 | Todo | None |
-| [CF-002](PRODUCT-BACKLOG.md#cf-002) | Configure Agile Project Board | Project Planning | High | 2 | Todo | [CF-001](PRODUCT-BACKLOG.md#cf-001) |
-| [CF-003](PRODUCT-BACKLOG.md#cf-003) | Define SRS and requirements | Requirements | High | 3 | Todo | [CF-002](PRODUCT-BACKLOG.md#cf-002) |
-| [CF-004](PRODUCT-BACKLOG.md#cf-004) | Design UI/UX wireframes | Design | High | 3 | Todo | [CF-003](PRODUCT-BACKLOG.md#cf-003) |
-| [CF-005](PRODUCT-BACKLOG.md#cf-005) | Design system architecture | Architecture | High | 3 | Todo | [CF-003](PRODUCT-BACKLOG.md#cf-003) |
-| [CF-006](PRODUCT-BACKLOG.md#cf-006) | Design database ERD | Database | High | 3 | Todo | [CF-003](PRODUCT-BACKLOG.md#cf-003), [CF-005](PRODUCT-BACKLOG.md#cf-005) |
-| [CF-007](PRODUCT-BACKLOG.md#cf-007) | Configure Codex and AGENTS.md | Project Planning | High | 2 | Todo | [CF-002](PRODUCT-BACKLOG.md#cf-002) |
-| [CF-008](PRODUCT-BACKLOG.md#cf-008) | Initialize frontend project | Frontend | High | 3 | Todo | [CF-004](PRODUCT-BACKLOG.md#cf-004), [CF-005](PRODUCT-BACKLOG.md#cf-005), [CF-007](PRODUCT-BACKLOG.md#cf-007) |
-| [CF-009](PRODUCT-BACKLOG.md#cf-009) | Initialize backend project | Backend | High | 3 | Todo | [CF-005](PRODUCT-BACKLOG.md#cf-005), [CF-007](PRODUCT-BACKLOG.md#cf-007) |
-| [CF-010](PRODUCT-BACKLOG.md#cf-010) | Configure PostgreSQL and Prisma | Database | High | 3 | Todo | [CF-006](PRODUCT-BACKLOG.md#cf-006), [CF-009](PRODUCT-BACKLOG.md#cf-009) |
-| [CF-011](PRODUCT-BACKLOG.md#cf-011) | Develop responsive landing page | Frontend | High | 5 | Todo | [CF-004](PRODUCT-BACKLOG.md#cf-004), [CF-008](PRODUCT-BACKLOG.md#cf-008) |
+| [CF-001](PRODUCT-BACKLOG.md#cf-001) | Create GitHub repository | Project Planning | High | 1 | Done | None |
+| [CF-002](PRODUCT-BACKLOG.md#cf-002) | Configure Agile Project Board | Project Planning | High | 2 | Done | [CF-001](PRODUCT-BACKLOG.md#cf-001) |
+| [CF-003](PRODUCT-BACKLOG.md#cf-003) | Define SRS and requirements | Requirements | High | 3 | Done | [CF-002](PRODUCT-BACKLOG.md#cf-002) |
+| [CF-004](PRODUCT-BACKLOG.md#cf-004) | Design UI/UX wireframes | Design | High | 3 | Done | [CF-003](PRODUCT-BACKLOG.md#cf-003) |
+| [CF-005](PRODUCT-BACKLOG.md#cf-005) | Design system architecture | Architecture | High | 3 | Done | [CF-003](PRODUCT-BACKLOG.md#cf-003) |
+| [CF-006](PRODUCT-BACKLOG.md#cf-006) | Design database ERD | Database | High | 3 | Done | [CF-003](PRODUCT-BACKLOG.md#cf-003), [CF-005](PRODUCT-BACKLOG.md#cf-005) |
+| [CF-007](PRODUCT-BACKLOG.md#cf-007) | Configure Codex and AGENTS.md | Project Planning | High | 2 | Done | [CF-002](PRODUCT-BACKLOG.md#cf-002) |
+| [CF-008](PRODUCT-BACKLOG.md#cf-008) | Initialize frontend project | Frontend | High | 3 | Done | [CF-004](PRODUCT-BACKLOG.md#cf-004), [CF-005](PRODUCT-BACKLOG.md#cf-005), [CF-007](PRODUCT-BACKLOG.md#cf-007) |
+| [CF-009](PRODUCT-BACKLOG.md#cf-009) | Initialize backend project | Backend | High | 3 | Done | [CF-005](PRODUCT-BACKLOG.md#cf-005), [CF-007](PRODUCT-BACKLOG.md#cf-007) |
+| [CF-010](PRODUCT-BACKLOG.md#cf-010) | Configure PostgreSQL and Prisma | Database | High | 3 | Done | [CF-006](PRODUCT-BACKLOG.md#cf-006), [CF-009](PRODUCT-BACKLOG.md#cf-009) |
+| [CF-011](PRODUCT-BACKLOG.md#cf-011) | Develop responsive landing page | Frontend | High | 5 | Done | [CF-004](PRODUCT-BACKLOG.md#cf-004), [CF-008](PRODUCT-BACKLOG.md#cf-008) |
 
 ## Sprint 2 — Authentication & Profile
 
