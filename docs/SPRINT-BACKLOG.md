@@ -6,13 +6,13 @@ Sprint 1 is the current planning sprint. Review the [product backlog](PRODUCT-BA
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
 | 1 | Planning & Foundation | `sprint-01/planning-foundation` | 11 | 31 | 11 | 0 |
 | 2 | Authentication & Profile | `sprint-02/authentication-profile` | 6 | 26 | 6 | 0 |
-| 3 | Application Management | `sprint-03/application-management` | 4 | 17 | 0 | 4 |
+| 3 | Application Management | `sprint-03/application-management` | 4 | 17 | 4 | 0 |
 | 4 | Dashboard & Interviews | `sprint-04/dashboard-interviews` | 4 | 20 | 0 | 4 |
 | 5 | Career Management | `sprint-05/career-management` | 5 | 21 | 0 | 5 |
 | 6 | Testing & Deployment | `sprint-06/testing-deployment` | 7 | 28 | 0 | 7 |
-| **Total** | | | **37** | **143** | **17** | **20** |
+| **Total** | | | **37** | **143** | **21** | **16** |
 
-**Status** · 0 Todo · 20 Backlog · 17 Done
+**Status** · 0 Todo · 16 Backlog · 21 Done
 
 ## Sprint 1 — Planning & Foundation
 
@@ -51,10 +51,10 @@ Students can manage and find their own internship applications. CF-018 permits a
 
 | ID | Task | Module | Priority | Points | Status | Depends on |
 | --- | --- | --- | --- | ---: | --- | --- |
-| [CF-018](PRODUCT-BACKLOG.md#cf-018) | Implement internship application CRUD | Applications | High | 8 | Backlog | [CF-010](PRODUCT-BACKLOG.md#cf-010), [CF-015](PRODUCT-BACKLOG.md#cf-015) |
-| [CF-019](PRODUCT-BACKLOG.md#cf-019) | Track application status changes | Applications | High | 3 | Backlog | [CF-018](PRODUCT-BACKLOG.md#cf-018) |
-| [CF-020](PRODUCT-BACKLOG.md#cf-020) | Add application search and filtering | Applications | Medium | 3 | Backlog | [CF-018](PRODUCT-BACKLOG.md#cf-018), [CF-019](PRODUCT-BACKLOG.md#cf-019) |
-| [CF-021](PRODUCT-BACKLOG.md#cf-021) | Build the application detail view | Applications | High | 3 | Backlog | [CF-018](PRODUCT-BACKLOG.md#cf-018), [CF-019](PRODUCT-BACKLOG.md#cf-019) |
+| [CF-018](PRODUCT-BACKLOG.md#cf-018) | Implement internship application CRUD | Applications | High | 8 | Done | [CF-010](PRODUCT-BACKLOG.md#cf-010), [CF-015](PRODUCT-BACKLOG.md#cf-015) |
+| [CF-019](PRODUCT-BACKLOG.md#cf-019) | Track application status changes | Applications | High | 3 | Done | [CF-018](PRODUCT-BACKLOG.md#cf-018) |
+| [CF-020](PRODUCT-BACKLOG.md#cf-020) | Add application search and filtering | Applications | Medium | 3 | Done | [CF-018](PRODUCT-BACKLOG.md#cf-018), [CF-019](PRODUCT-BACKLOG.md#cf-019) |
+| [CF-021](PRODUCT-BACKLOG.md#cf-021) | Build the application detail view | Applications | High | 3 | Done | [CF-018](PRODUCT-BACKLOG.md#cf-018), [CF-019](PRODUCT-BACKLOG.md#cf-019) |
 
 ## Sprint 4 — Dashboard & Interviews
 
