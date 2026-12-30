@@ -11,12 +11,46 @@ function renderRoute(path: string) {
   );
 }
 
-describe('frontend foundation routes', () => {
-  it('shows the CareerFlow foundation at the root', () => {
+describe('CareerFlow public routes', () => {
+  it('renders the approved landing page content and navigation at root', () => {
     const markup = renderRoute('/');
 
-    expect(markup).toContain('>CareerFlow</h1>');
-    expect(markup).toContain('Frontend foundation for the internship');
+    expect(markup).toContain('Skip to main content');
+    expect(markup).toContain('Take control of your career.');
+    expect(markup).toContain('One opportunity at a time.');
+    expect(markup).toContain('In development · workspace features are planned.');
+    expect(markup).toContain('href="#features"');
+    expect(markup).toContain('href="#how-it-works"');
+    expect(markup).toContain('href="#benefits"');
+    expect(markup).toContain('aria-expanded="false"');
+    expect(markup).toContain('aria-controls="mobile-navigation"');
+    expect(markup).toContain('aria-label="Menu"');
+    expect(markup).toContain('https://github.com/mohammadasmal492-jpg/careerflow');
+  });
+
+  it('renders the labeled static dashboard preview and planned sections', () => {
+    const markup = renderRoute('/');
+
+    expect(markup).toContain('Dashboard preview');
+    expect(markup).toContain('Illustrative preview · synthetic data');
+    expect(markup).toContain('Example Studio');
+    expect(markup).toContain('Sample Labs');
+    expect(markup).toContain('Demo Analytics');
+    expect(markup).toContain('Interview Scheduled');
+
+    expect(markup).toContain('Application tracker');
+    expect(markup).toContain('Interview calendar');
+    expect(markup).toContain('Skills management');
+    expect(markup).toContain('Career goals');
+    expect(markup).toContain('Private CVs');
+    expect(markup).toContain('In-app reminders');
+
+    expect(markup).toContain('Record an opportunity');
+    expect(markup).toContain('Track the progress');
+    expect(markup).toContain('Plan the next step');
+
+    expect(markup).toContain('Follow CareerFlow’s progress');
+    expect(markup).toContain('View on GitHub');
   });
 
   it('shows a link home for an unknown route', () => {

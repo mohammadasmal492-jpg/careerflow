@@ -3,20 +3,40 @@
 @theme {
   --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
   --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-soft: #eef2ff;
   --color-heading: #0f172a;
   --color-background: #f8fafc;
   --color-surface: #ffffff;
   --color-secondary: #64748b;
   --color-border: #e2e8f0;
+  --color-success-bg: #dcfce7;
+  --color-success-text: #166534;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #92400e;
+  --shadow-card: 0 3px 8px rgba(15, 23, 42, 0.055);
+  --shadow-preview: 0 8px 20px rgba(15, 23, 42, 0.11);
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    @apply bg-background font-sans text-heading;
+    @apply bg-background font-sans text-heading antialiased;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  [data-surface='dark'] :focus-visible,
+  [data-surface='primary'] :focus-visible {
+    outline: 2px solid var(--color-surface);
     outline-offset: 3px;
   }
 }
