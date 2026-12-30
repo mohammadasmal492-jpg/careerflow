@@ -1,8 +1,7 @@
-import { LogOut } from 'lucide-react';
 import { type FormEvent, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { BrandMark } from '../components/BrandMark';
+import { useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
+import { WorkspaceLayout } from '../layouts/WorkspaceLayout';
 
 interface UserProfile {
   id: string;
@@ -25,7 +24,7 @@ const COMMON_TIME_ZONES = [
 ];
 
 export function ProfilePage() {
-  const { session, setSession, refreshSession, logout } = useAuth();
+  const { session, setSession, refreshSession } = useAuth();
   const navigate = useNavigate();
 
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -215,60 +214,9 @@ export function ProfilePage() {
     }
   }
 
-  async function handleLogout() {
-    await logout();
-    void navigate('/', { replace: true });
-  }
-
   return (
-    <div className="min-h-screen bg-background text-heading">
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex min-h-[72px] max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
-          <div className="flex items-center gap-6">
-            <Link
-              to="/workspace"
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-lg text-xl font-bold tracking-tight text-heading"
-            >
-              <BrandMark size={32} />
-              <span>CareerFlow</span>
-            </Link>
-            <nav
-              aria-label="Workspace"
-              className="flex flex-wrap items-center gap-4 text-sm font-semibold"
-            >
-              <Link to="/workspace" className="text-secondary hover:text-primary">
-                Dashboard
-              </Link>
-              <Link to="/applications" className="text-secondary hover:text-primary">
-                Applications
-              </Link>
-              <Link to="/interviews" className="text-secondary hover:text-primary">
-                Interviews
-              </Link>
-              <Link to="/career" className="text-secondary hover:text-primary">
-                Career
-              </Link>
-              <Link to="/reminders" className="text-secondary hover:text-primary">
-                Reminders
-              </Link>
-              <Link to="/profile" aria-current="page" className="text-primary">
-                Profile
-              </Link>
-            </nav>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => void handleLogout()}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-surface px-4 text-sm font-semibold text-heading hover:border-secondary hover:text-primary"
-          >
-            <LogOut size={16} aria-hidden="true" />
-            <span>Sign out</span>
-          </button>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-8">
+    <WorkspaceLayout>
+      <div className="max-w-3xl space-y-8">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-heading">Profile &amp; settings</h1>
           <p className="mt-2 text-sm text-secondary">
@@ -537,7 +485,7 @@ export function ProfilePage() {
             </section>
           </>
         )}
-      </main>
-    </div>
+      </div>
+    </WorkspaceLayout>
   );
 }
