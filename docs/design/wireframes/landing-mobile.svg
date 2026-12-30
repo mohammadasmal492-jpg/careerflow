@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="3185" viewBox="0 0 390 3185" role="img" aria-labelledby="title description">
+  <title id="title">CareerFlow mobile landing page wireframe</title>
+  <desc id="description">Expanded mobile navigation. A 390-pixel design with public navigation and GitHub, an indigo headline accent, a static dashboard with synthetic statistics and application records, six planned features, a workflow, and benefits.</desc>
+  <defs>
+    <filter id="feature-shadow" x="-10%" y="-12%" width="120%" height="132%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity=".055"/></filter>
+    <filter id="preview-shadow" x="-12%" y="-12%" width="124%" height="130%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity=".11"/></filter>
+  </defs>
+  <rect x="0" y="0" width="390" height="3185" rx="0" fill="#F8FAFC" stroke="none"/>
+  <g font-family="Inter, system-ui, Segoe UI, sans-serif">
+    <rect x="20" y="20" width="32" height="32" rx="8" fill="#4F46E5" stroke="none"/><path d="M4 17l5-5 4 3 7-8m-5 0h5v5" transform="translate(24 24)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="62" y="43" fill="#0F172A" font-size="20" font-weight="700">CareerFlow</text>
+    <path transform="translate(0 65)" d="M0 0h390" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="273" y="13" width="97" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <path transform="translate(285 29)" d="M1 1l12 12m0-12L1 13" fill="none" stroke="#0F172A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="307" y="42" font-size="14" fill="#0F172A" font-weight="650">Menu</text>
+    <rect x="20" y="73" width="350" height="111" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="35" y="108" font-size="15" fill="#0F172A" font-weight="650">Features</text>
+    <text x="195" y="108" font-size="15" fill="#0F172A" font-weight="650">How it works</text>
+    <path transform="translate(34 126)" d="M0 0h322" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="35" y="153" font-size="15" fill="#0F172A" font-weight="650">Benefits</text>
+    <a href="https://github.com/mohammadasmal492-jpg/careerflow" aria-label="CareerFlow GitHub repository"><text x="195" y="153" font-size="15" fill="#4F46E5" font-weight="650">GitHub repository</text><path transform="translate(331 141)" d="M2 5v9h9v-4 M7 2h7v7 M14 2L7 9" fill="none" stroke="#4F46E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></a>
+    <text x="20" y="224" font-size="13" fill="#4F46E5" font-weight="650">In development · workspace features are planned</text>
+    <g aria-label="Take control of your career. One opportunity at a time."><text x="20" y="270" font-size="37" fill="#0F172A" font-weight="750">Take control of</text><text x="20" y="313" font-size="37" fill="#0F172A" font-weight="750">your career.</text><text x="20" y="356" font-size="37" fill="#4F46E5" font-weight="750">One opportunity</text><text x="20" y="399" font-size="37" fill="#4F46E5" font-weight="750">at a time.</text></g>
+    <text x="20" y="434" font-size="16" fill="#64748B" font-weight="400">Track internship applications, organize</text>
+    <text x="20" y="459" font-size="16" fill="#64748B" font-weight="400">interviews, build your skills and achieve</text>
+    <text x="20" y="484" font-size="16" fill="#64748B" font-weight="400">your career goals — all in one workspace.</text>
+    <rect x="20" y="505" width="158" height="46" rx="8" fill="#4F46E5" stroke="none"/><text x="35" y="534" font-size="15" fill="#FFFFFF" font-weight="650">Explore features</text>
+    <rect x="188" y="505" width="173" height="46" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/><text x="203" y="534" font-size="15" fill="#0F172A" font-weight="650">See how it works</text>
+    <g id="dashboard-preview" aria-labelledby="preview-title preview-description">
+      <title id="preview-title">Dashboard illustration with synthetic records and statistics</title>
+      <desc id="preview-description">The example workspace shows 24 applications, six shortlisted, and three interviews. Weekly application counts are three, six, five, and ten. Recent roles are Frontend intern at Example Studio, Applied; Software intern at Sample Labs, Interview Scheduled; and Data intern at Demo Analytics, Shortlisted.</desc>
+      <rect x="20" y="628" width="350" height="482" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#preview-shadow)"/>
+      <rect x="21" y="629" width="41" height="480" rx="10" fill="#F8FAFC" stroke="none"/>
+      <path transform="translate(62 629)" d="M0 0v480" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="25" y="642" width="32" height="30" rx="8" fill="#EEF2FF" stroke="none"/>
+      <g><title>Overview</title><path transform="translate(32 648)" d="M2 2h5v5H2z M11 2h5v5h-5z M2 11h5v5H2z M11 11h5v5h-5z" fill="none" stroke="#4F46E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g><title>Applications</title><path transform="translate(32 683)" d="M2 6h14v10H2z M6 6V3h6v3 M2 10h14" fill="none" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g><title>Interviews</title><path transform="translate(32 718)" d="M2 4h14v12H2z M2 8h14 M6 2v4 M12 2v4" fill="none" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g><title>Career goals</title><path transform="translate(32 753)" d="M9 2a7 7 0 1 0 7 7 M9 5a4 4 0 1 0 4 4 M9 9l7-7" fill="none" stroke="#64748B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="74" y="661" font-size="17" fill="#0F172A" font-weight="720">Dashboard preview</text>
+      <text x="74" y="682" font-size="11" fill="#64748B" font-weight="600">Illustrative preview · synthetic data</text>
+      <rect x="74" y="698" width="91.33333333333333" height="66" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="81" y="718" font-size="10" fill="#64748B" font-weight="600">Applications</text>
+      <text x="81" y="747" font-size="22" fill="#0F172A" font-weight="720">24</text>
+      <rect x="170.33333333333331" y="698" width="91.33333333333333" height="66" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="177.33333333333331" y="718" font-size="10" fill="#64748B" font-weight="600">Shortlisted</text>
+      <text x="177.33333333333331" y="747" font-size="22" fill="#0F172A" font-weight="720">6</text>
+      <rect x="266.66666666666663" y="698" width="91.33333333333333" height="66" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="273.66666666666663" y="718" font-size="10" fill="#64748B" font-weight="600">Interviews</text>
+      <text x="273.66666666666663" y="747" font-size="22" fill="#0F172A" font-weight="720">3</text>
+      <rect x="74" y="776" width="284" height="149" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="83" y="797" font-size="12" fill="#0F172A" font-weight="700">Application activity</text>
+      <text x="83" y="813" font-size="10" fill="#64748B" font-weight="400">New records by week</text>
+      <path transform="translate(100 826)" d="M0 0h246" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="79" y="829" font-size="9" fill="#64748B" font-weight="400">10</text>
+      <path transform="translate(100 858.5)" d="M0 0h246" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="79" y="861.5" font-size="9" fill="#64748B" font-weight="400">5</text>
+      <path transform="translate(100 891)" d="M0 0h246" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="79" y="894" font-size="9" fill="#64748B" font-weight="400">0</text>
+      <polyline points="113,871.5 186.33333333333331,852 259.66666666666663,858.5 333,826" fill="none" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="113" cy="871.5" r="3" fill="#4F46E5"/>
+      <text x="113" y="912" font-size="9" fill="#64748B" font-weight="500" text-anchor="middle">Week 1</text>
+      <circle cx="186.33333333333331" cy="852" r="3" fill="#4F46E5"/>
+      <text x="186.33333333333331" y="912" font-size="9" fill="#64748B" font-weight="500" text-anchor="middle">Week 2</text>
+      <circle cx="259.66666666666663" cy="858.5" r="3" fill="#4F46E5"/>
+      <text x="259.66666666666663" y="912" font-size="9" fill="#64748B" font-weight="500" text-anchor="middle">Week 3</text>
+      <circle cx="333" cy="826" r="3" fill="#4F46E5"/>
+      <text x="333" y="912" font-size="9" fill="#64748B" font-weight="500" text-anchor="middle">Week 4</text>
+      <rect x="74" y="938" width="284" height="158" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="83" y="958" font-size="12" fill="#0F172A" font-weight="700">Recent applications</text>
+      <rect x="75" y="966" width="282" height="21" rx="8" fill="#F8FAFC" stroke="none"/>
+      <text x="83" y="980" font-size="10" fill="#64748B" font-weight="700">Role / company</text>
+      <text x="243" y="980" font-size="10" fill="#64748B" font-weight="700">Status</text>
+      <text x="83" y="1001" font-size="11" fill="#0F172A" font-weight="650">Frontend intern</text>
+      <text x="83" y="1015" font-size="10" fill="#64748B" font-weight="400">Example Studio</text>
+      <rect x="239" y="995" width="56" height="19" rx="8" fill="#EEF2FF" stroke="none"/>
+      <text x="245" y="1008" font-size="9" fill="#4F46E5" font-weight="650">Applied</text>
+      <path transform="translate(75 1022)" d="M0 0h282" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="83" y="1036" font-size="11" fill="#0F172A" font-weight="650">Software intern</text>
+      <text x="83" y="1050" font-size="10" fill="#64748B" font-weight="400">Sample Labs</text>
+      <rect x="239" y="1030" width="106" height="19" rx="8" fill="#DCFCE7" stroke="none"/>
+      <text x="245" y="1043" font-size="9" fill="#166534" font-weight="650">Interview Scheduled</text>
+      <path transform="translate(75 1057)" d="M0 0h282" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="83" y="1071" font-size="11" fill="#0F172A" font-weight="650">Data intern</text>
+      <text x="83" y="1085" font-size="10" fill="#64748B" font-weight="400">Demo Analytics</text>
+      <rect x="239" y="1065" width="73" height="19" rx="8" fill="#FEF3C7" stroke="none"/>
+      <text x="245" y="1078" font-size="9" fill="#92400E" font-weight="650">Shortlisted</text>
+    </g>
+    <g transform="translate(0 359)">
+      <text x="20" y="825" fill="#0F172A" font-size="26" font-weight="700">Planned features</text>
+      <text x="20" y="856" fill="#64748B" font-size="16" font-weight="400">Tools for every stage of an</text><text x="20" y="879" fill="#64748B" font-size="16" font-weight="400">internship search.</text>
+      <rect x="20" y="902" width="350" height="152" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#feature-shadow)"/>
+      <rect x="36" y="917" width="38" height="38" rx="8" fill="#EEF2FF" stroke="none"/>
+      <path d="M5 5h14v16H5z M9 5V3h6v2 M8 10h8 M8 14h8 M8 18h5" transform="translate(43 924)" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="982" fill="#0F172A" font-size="18" font-weight="700">Application tracker</text>
+      <text x="36" y="1007" fill="#64748B" font-size="15" font-weight="400">Keep roles, companies, and</text><text x="36" y="1027" fill="#64748B" font-size="15" font-weight="400">recruiting stages together.</text>
+      <rect x="20" y="1062" width="350" height="152" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#feature-shadow)"/>
+      <rect x="36" y="1077" width="38" height="38" rx="8" fill="#EEF2FF" stroke="none"/>
+      <path d="M4 6h16v14H4z M4 10h16 M8 4v4 M16 4v4 M8 14h2 M14 14h2" transform="translate(43 1084)" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="1142" fill="#0F172A" font-size="18" font-weight="700">Interview calendar</text>
+      <text x="36" y="1167" fill="#64748B" font-size="15" font-weight="400">See scheduled conversations</text><text x="36" y="1187" fill="#64748B" font-size="15" font-weight="400">and prepare for each one.</text>
+      <rect x="20" y="1222" width="350" height="152" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#feature-shadow)"/>
+      <rect x="36" y="1237" width="38" height="38" rx="8" fill="#EEF2FF" stroke="none"/>
+      <path d="M12 3l8 4-8 4-8-4z M4 12l8 4 8-4 M4 17l8 4 8-4" transform="translate(43 1244)" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="1302" fill="#0F172A" font-size="18" font-weight="700">Skills management</text>
+      <text x="36" y="1327" fill="#64748B" font-size="15" font-weight="400">Maintain a private record of</text><text x="36" y="1347" fill="#64748B" font-size="15" font-weight="400">the skills you are building.</text>
+      <rect x="20" y="1382" width="350" height="152" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#feature-shadow)"/>
+      <rect x="36" y="1397" width="38" height="38" rx="8" fill="#EEF2FF" stroke="none"/>
+      <path d="M12 3a9 9 0 1 0 9 9 M12 7a5 5 0 1 0 5 5 M12 12l8-8 M17 4h3v3" transform="translate(43 1404)" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="1462" fill="#0F172A" font-size="18" font-weight="700">Career goals</text>
+      <text x="36" y="1487" fill="#64748B" font-size="15" font-weight="400">Set target dates and record</text><text x="36" y="1507" fill="#64748B" font-size="15" font-weight="400">progress as you develop.</text>
+      <rect x="20" y="1542" width="350" height="152" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#feature-shadow)"/>
+      <rect x="36" y="1557" width="38" height="38" rx="8" fill="#EEF2FF" stroke="none"/>
+      <path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6" transform="translate(43 1564)" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="1622" fill="#0F172A" font-size="18" font-weight="700">Private CVs</text>
+      <text x="36" y="1647" fill="#64748B" font-size="15" font-weight="400">Keep application documents</text><text x="36" y="1667" fill="#64748B" font-size="15" font-weight="400">in your private workspace.</text>
+      <rect x="20" y="1702" width="350" height="152" rx="12" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#feature-shadow)"/>
+      <rect x="36" y="1717" width="38" height="38" rx="8" fill="#EEF2FF" stroke="none"/>
+      <path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z M10 20a2 2 0 0 0 4 0" transform="translate(43 1724)" fill="none" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="36" y="1782" fill="#0F172A" font-size="18" font-weight="700">In-app reminders</text>
+      <text x="36" y="1807" fill="#64748B" font-size="15" font-weight="400">See deadlines and follow-ups</text><text x="36" y="1827" fill="#64748B" font-size="15" font-weight="400">that need your attention.</text>
+      <text x="20" y="1906" fill="#0F172A" font-size="26" font-weight="700">How it works</text>
+      <text x="20" y="1936" fill="#64748B" font-size="16" font-weight="400">The planned student workflow.</text>
+      <rect x="20" y="1958" width="350" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="36" y="1975" width="30" height="30" rx="8" fill="#EEF2FF" stroke="none"/>
+      <text x="46" y="1996" fill="#4F46E5" font-size="15" font-weight="700">1</text>
+      <text x="78" y="1996" fill="#0F172A" font-size="17" font-weight="700">Record an opportunity</text>
+      <text x="78" y="2021" fill="#64748B" font-size="15" font-weight="400">Save the role, company, and</text><text x="78" y="2041" fill="#64748B" font-size="15" font-weight="400">application date.</text>
+      <rect x="20" y="2080" width="350" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="36" y="2097" width="30" height="30" rx="8" fill="#EEF2FF" stroke="none"/>
+      <text x="46" y="2118" fill="#4F46E5" font-size="15" font-weight="700">2</text>
+      <text x="78" y="2118" fill="#0F172A" font-size="17" font-weight="700">Track the progress</text>
+      <text x="78" y="2143" fill="#64748B" font-size="15" font-weight="400">Update the stage and keep a</text><text x="78" y="2163" fill="#64748B" font-size="15" font-weight="400">history of changes.</text>
+      <rect x="20" y="2202" width="350" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="36" y="2219" width="30" height="30" rx="8" fill="#EEF2FF" stroke="none"/>
+      <text x="46" y="2240" fill="#4F46E5" font-size="15" font-weight="700">3</text>
+      <text x="78" y="2240" fill="#0F172A" font-size="17" font-weight="700">Plan the next step</text>
+      <text x="78" y="2265" fill="#64748B" font-size="15" font-weight="400">Schedule an interview or add a</text><text x="78" y="2285" fill="#64748B" font-size="15" font-weight="400">follow-up reminder.</text>
+      <text x="20" y="2364" fill="#0F172A" font-size="26" font-weight="700">Product benefits</text>
+      <path d="M1 6l4 4 9-9" transform="translate(20 2392)" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="2403" fill="#0F172A" font-size="15" font-weight="600">Keep opportunity details together</text>
+      <path d="M1 6l4 4 9-9" transform="translate(20 2427)" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="2438" fill="#0F172A" font-size="15" font-weight="600">See what needs attention</text>
+      <path d="M1 6l4 4 9-9" transform="translate(20 2462)" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="44" y="2473" fill="#0F172A" font-size="15" font-weight="600">Organize career materials privately</text>
+      <rect x="20" y="2519" width="350" height="181" rx="12" fill="#0F172A" stroke="none"/>
+      <text x="40" y="2562" fill="#FFFFFF" font-size="20" font-weight="700">Follow CareerFlow’s progress</text>
+      <text x="40" y="2593" fill="#E2E8F0" font-size="14" font-weight="400">See the roadmap and source on GitHub.</text>
+      <a href="https://github.com/mohammadasmal492-jpg/careerflow" aria-label="CareerFlow GitHub repository"><rect x="40" y="2618" width="150" height="46" rx="8" fill="#FFFFFF" stroke="none"/><text x="56" y="2647" fill="#0F172A" font-size="15" font-weight="650">View on GitHub</text></a>
+      <path d="M0 0h390" transform="translate(0 2750)" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="20" y="2772" width="32" height="32" rx="8" fill="#4F46E5" stroke="none"/><path d="M4 17l5-5 4 3 7-8m-5 0h5v5" transform="translate(24 2776)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="62" y="2795" fill="#0F172A" font-size="17" font-weight="700">CareerFlow</text>
+      <a href="https://github.com/mohammadasmal492-jpg/careerflow" aria-label="CareerFlow GitHub repository"><text x="197" y="2795" fill="#4F46E5" font-size="14" font-weight="650">GitHub repository</text></a>
+    </g>
+  </g>
+</svg>
