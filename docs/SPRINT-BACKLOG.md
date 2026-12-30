@@ -9,10 +9,10 @@ Sprint 1 is the current planning sprint. Review the [product backlog](PRODUCT-BA
 | 3 | Application Management | `sprint-03/application-management` | 4 | 17 | 4 | 0 |
 | 4 | Dashboard & Interviews | `sprint-04/dashboard-interviews` | 4 | 20 | 4 | 0 |
 | 5 | Career Management | `sprint-05/career-management` | 5 | 21 | 5 | 0 |
-| 6 | Testing & Deployment | `sprint-06/testing-deployment` | 7 | 28 | 0 | 7 |
-| **Total** | | | **37** | **143** | **30** | **7** |
+| 6 | Testing & Deployment | `sprint-06/testing-deployment` | 7 | 28 | 5 | 2 |
+| **Total** | | | **37** | **143** | **35** | **2** |
 
-**Status** · 0 Todo · 7 Backlog · 30 Done
+**Status** · 2 Todo · 0 Backlog · 35 Done
 
 ## Sprint 1 — Planning & Foundation
 
@@ -85,10 +85,10 @@ Verify the integrated application and prepare an approved v1.0.0 release. CF-035
 
 | ID | Task | Module | Priority | Points | Status | Depends on |
 | --- | --- | --- | --- | ---: | --- | --- |
-| [CF-031](PRODUCT-BACKLOG.md#cf-031) | Add integration and end-to-end tests | Quality | High | 5 | Backlog | [CF-016](PRODUCT-BACKLOG.md#cf-016), [CF-020](PRODUCT-BACKLOG.md#cf-020), [CF-024](PRODUCT-BACKLOG.md#cf-024), [CF-026](PRODUCT-BACKLOG.md#cf-026), [CF-027](PRODUCT-BACKLOG.md#cf-027), [CF-028](PRODUCT-BACKLOG.md#cf-028), [CF-029](PRODUCT-BACKLOG.md#cf-029), [CF-030](PRODUCT-BACKLOG.md#cf-030) |
-| [CF-032](PRODUCT-BACKLOG.md#cf-032) | Review application security | Security | High | 5 | Backlog | [CF-016](PRODUCT-BACKLOG.md#cf-016), [CF-021](PRODUCT-BACKLOG.md#cf-021), [CF-022](PRODUCT-BACKLOG.md#cf-022), [CF-025](PRODUCT-BACKLOG.md#cf-025), [CF-026](PRODUCT-BACKLOG.md#cf-026), [CF-027](PRODUCT-BACKLOG.md#cf-027), [CF-028](PRODUCT-BACKLOG.md#cf-028), [CF-029](PRODUCT-BACKLOG.md#cf-029) |
-| [CF-033](PRODUCT-BACKLOG.md#cf-033) | Fix and retest release-blocking bugs | Quality | High | 5 | Backlog | [CF-031](PRODUCT-BACKLOG.md#cf-031), [CF-032](PRODUCT-BACKLOG.md#cf-032) |
-| [CF-034](PRODUCT-BACKLOG.md#cf-034) | Configure GitHub Actions | CI/CD | High | 3 | Backlog | [CF-008](PRODUCT-BACKLOG.md#cf-008), [CF-009](PRODUCT-BACKLOG.md#cf-009), [CF-031](PRODUCT-BACKLOG.md#cf-031) |
-| [CF-035](PRODUCT-BACKLOG.md#cf-035) | Deploy and verify the release candidate | Deployment | High | 5 | Backlog | [CF-033](PRODUCT-BACKLOG.md#cf-033), [CF-034](PRODUCT-BACKLOG.md#cf-034) |
-| [CF-036](PRODUCT-BACKLOG.md#cf-036) | Complete final project documentation | Documentation | Medium | 3 | Backlog | [CF-033](PRODUCT-BACKLOG.md#cf-033), [CF-034](PRODUCT-BACKLOG.md#cf-034), [CF-035](PRODUCT-BACKLOG.md#cf-035) |
-| [CF-037](PRODUCT-BACKLOG.md#cf-037) | Prepare and publish release v1.0.0 | Release | High | 2 | Backlog | [CF-035](PRODUCT-BACKLOG.md#cf-035), [CF-036](PRODUCT-BACKLOG.md#cf-036) |
+| [CF-031](PRODUCT-BACKLOG.md#cf-031) | Add integration and end-to-end tests | Quality | High | 5 | Done | [CF-016](PRODUCT-BACKLOG.md#cf-016), [CF-020](PRODUCT-BACKLOG.md#cf-020), [CF-024](PRODUCT-BACKLOG.md#cf-024), [CF-026](PRODUCT-BACKLOG.md#cf-026), [CF-027](PRODUCT-BACKLOG.md#cf-027), [CF-028](PRODUCT-BACKLOG.md#cf-028), [CF-029](PRODUCT-BACKLOG.md#cf-029), [CF-030](PRODUCT-BACKLOG.md#cf-030) |
+| [CF-032](PRODUCT-BACKLOG.md#cf-032) | Review application security | Security | High | 5 | Done | [CF-016](PRODUCT-BACKLOG.md#cf-016), [CF-021](PRODUCT-BACKLOG.md#cf-021), [CF-022](PRODUCT-BACKLOG.md#cf-022), [CF-025](PRODUCT-BACKLOG.md#cf-025), [CF-026](PRODUCT-BACKLOG.md#cf-026), [CF-027](PRODUCT-BACKLOG.md#cf-027), [CF-028](PRODUCT-BACKLOG.md#cf-028), [CF-029](PRODUCT-BACKLOG.md#cf-029) |
+| [CF-033](PRODUCT-BACKLOG.md#cf-033) | Fix and retest release-blocking bugs | Quality | High | 5 | Done | [CF-031](PRODUCT-BACKLOG.md#cf-031), [CF-032](PRODUCT-BACKLOG.md#cf-032) |
+| [CF-034](PRODUCT-BACKLOG.md#cf-034) | Configure GitHub Actions | CI/CD | High | 3 | Done | [CF-008](PRODUCT-BACKLOG.md#cf-008), [CF-009](PRODUCT-BACKLOG.md#cf-009), [CF-031](PRODUCT-BACKLOG.md#cf-031) |
+| [CF-035](PRODUCT-BACKLOG.md#cf-035) | Deploy and verify the release candidate | Deployment | High | 5 | Todo | [CF-033](PRODUCT-BACKLOG.md#cf-033), [CF-034](PRODUCT-BACKLOG.md#cf-034) |
+| [CF-036](PRODUCT-BACKLOG.md#cf-036) | Complete final project documentation | Documentation | Medium | 3 | Done | [CF-033](PRODUCT-BACKLOG.md#cf-033), [CF-034](PRODUCT-BACKLOG.md#cf-034), [CF-035](PRODUCT-BACKLOG.md#cf-035) |
+| [CF-037](PRODUCT-BACKLOG.md#cf-037) | Prepare and publish release v1.0.0 | Release | High | 2 | Todo | [CF-035](PRODUCT-BACKLOG.md#cf-035), [CF-036](PRODUCT-BACKLOG.md#cf-036) |
