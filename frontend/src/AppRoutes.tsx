@@ -6,6 +6,7 @@ import { FoundationLayout } from './layouts/FoundationLayout';
 import { ApplicationDetailPage } from './pages/ApplicationDetailPage';
 import { ApplicationsPage } from './pages/ApplicationsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { InterviewsPage } from './pages/InterviewsPage';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -29,6 +30,7 @@ export function AppRoutes() {
           <Route path="/workspace" element={<WorkspacePage />} />
           <Route path="/applications" element={<ApplicationsPage />} />
           <Route path="/applications/:applicationId" element={<ApplicationDetailPage />} />
+          <Route path="/interviews" element={<InterviewsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route element={<FoundationLayout />}>

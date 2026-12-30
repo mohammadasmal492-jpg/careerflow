@@ -38,6 +38,11 @@ export function ApplicationDetailPage() {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
+  const [interviewDateTime, setInterviewDateTime] = useState('');
+  const [interviewNotes, setInterviewNotes] = useState('');
+  const [interviewStatus, setInterviewStatus] = useState<string | null>(null);
+  const [interviewError, setInterviewError] = useState<string | null>(null);
+
   const loadDetail = useCallback(async () => {
     if (!applicationId) return;
     setLoading(true);
@@ -157,6 +162,37 @@ export function ApplicationDetailPage() {
       );
     } catch {
       setEditError('Could not reach the CareerFlow server.');
+    }
+  }
+
+  async function handleScheduleInterview(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!session || !record || !interviewDateTime) return;
+    setInterviewStatus(null);
+    setInterviewError(null);
+    try {
+      const res = await fetch(`/api/v1/applications/${record.id}/interviews`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': session.csrfToken,
+        },
+        body: JSON.stringify({
+          scheduledAt: new Date(interviewDateTime).toISOString(),
+          notes: interviewNotes.trim() || null,
+        }),
+      });
+      if (res.ok) {
+        setInterviewDateTime('');
+        setInterviewNotes('');
+        setInterviewStatus('Interview scheduled. View it in the Interview calendar.');
+        return;
+      }
+      const body = (await res.json().catch(() => ({}))) as { error?: { message?: string } };
+      setInterviewError(body.error?.message ?? 'Could not schedule interview.');
+    } catch {
+      setInterviewError('Could not reach the CareerFlow server.');
     }
   }
 
@@ -410,6 +446,72 @@ export function ApplicationDetailPage() {
                 className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-surface hover:bg-primary-hover"
               >
                 Update stage
+              </button>
+            </form>
+          </section>
+
+          <section className="rounded-xl border border-border bg-surface p-6 shadow-[var(--shadow-card)]">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-heading">Schedule an interview</h2>
+              <Link
+                to="/interviews"
+                className="text-sm font-semibold text-primary underline underline-offset-4"
+              >
+                Open calendar
+              </Link>
+            </div>
+            {interviewStatus && (
+              <p
+                role="status"
+                className="mt-3 rounded-lg bg-success-bg px-4 py-2.5 text-sm font-medium text-success-text"
+              >
+                {interviewStatus}
+              </p>
+            )}
+            {interviewError && (
+              <p
+                role="alert"
+                className="mt-3 rounded-lg bg-[#FEE2E2] px-4 py-2.5 text-sm font-medium text-[#991B1B]"
+              >
+                {interviewError}
+              </p>
+            )}
+            <form
+              onSubmit={handleScheduleInterview}
+              className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end"
+            >
+              <div className="flex-1">
+                <label htmlFor="interview-datetime" className="block text-sm font-semibold">
+                  Date &amp; time
+                </label>
+                <input
+                  id="interview-datetime"
+                  type="datetime-local"
+                  required
+                  value={interviewDateTime}
+                  onChange={(event) => setInterviewDateTime(event.target.value)}
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-secondary bg-surface px-3.5 text-sm"
+                />
+              </div>
+              <div className="flex-1">
+                <label htmlFor="interview-notes" className="block text-sm font-semibold">
+                  Notes (optional)
+                </label>
+                <input
+                  id="interview-notes"
+                  type="text"
+                  value={interviewNotes}
+                  onChange={(event) => setInterviewNotes(event.target.value)}
+                  placeholder="Technical round / Zoom link"
+                  className="mt-1.5 block min-h-11 w-full rounded-lg border border-secondary bg-surface px-3.5 text-sm"
+                />
+              </div>
+              <button
+                type="submit"
+                data-surface="primary"
+                className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-semibold text-surface hover:bg-primary-hover"
+              >
+                Schedule
               </button>
             </form>
           </section>

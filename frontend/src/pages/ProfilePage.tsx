@@ -234,10 +234,13 @@ export function ProfilePage() {
             </Link>
             <nav aria-label="Workspace" className="flex items-center gap-4 text-sm font-semibold">
               <Link to="/workspace" className="text-secondary hover:text-primary">
-                Workspace
+                Dashboard
               </Link>
               <Link to="/applications" className="text-secondary hover:text-primary">
                 Applications
+              </Link>
+              <Link to="/interviews" className="text-secondary hover:text-primary">
+                Interviews
               </Link>
               <Link to="/profile" aria-current="page" className="text-primary">
                 Profile
