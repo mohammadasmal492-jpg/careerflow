@@ -24,7 +24,10 @@ import {
   sanitizeDisplayName,
 } from '../validators/career.ts';
 
-const PRIVATE_STORAGE_DIR = path.resolve(process.cwd(), 'storage', 'private-cvs');
+const PRIVATE_STORAGE_DIR =
+  process.env.VERCEL === '1'
+    ? path.resolve('/tmp', 'careerflow-private-cvs')
+    : path.resolve(process.cwd(), 'storage', 'private-cvs');
 
 function isUniqueConstraintError(error: unknown): boolean {
   return (
