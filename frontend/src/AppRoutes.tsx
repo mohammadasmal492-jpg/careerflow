@@ -3,6 +3,8 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { AuthLayout } from './layouts/AuthLayout';
 import { FoundationLayout } from './layouts/FoundationLayout';
+import { ApplicationDetailPage } from './pages/ApplicationDetailPage';
+import { ApplicationsPage } from './pages/ApplicationsPage';
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
@@ -25,6 +27,8 @@ export function AppRoutes() {
         </Route>
         <Route element={<ProtectedRoute />}>
           <Route path="/workspace" element={<WorkspacePage />} />
+          <Route path="/applications" element={<ApplicationsPage />} />
+          <Route path="/applications/:applicationId" element={<ApplicationDetailPage />} />
           <Route path="/profile" element={<ProfilePage />} />
         </Route>
         <Route element={<FoundationLayout />}>

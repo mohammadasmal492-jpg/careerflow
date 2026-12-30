@@ -236,6 +236,9 @@ export function ProfilePage() {
               <Link to="/workspace" className="text-secondary hover:text-primary">
                 Workspace
               </Link>
+              <Link to="/applications" className="text-secondary hover:text-primary">
+                Applications
+              </Link>
               <Link to="/profile" aria-current="page" className="text-primary">
                 Profile
               </Link>
