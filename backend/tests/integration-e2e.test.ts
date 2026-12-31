@@ -190,5 +190,5 @@ describe.runIf(hasDatabase)('full-stack PostgreSQL integration journey (CF-031)'
           .send({ currentPassword: password, confirmDeletion: true });
       }
     }
-  });
+  }, 15_000);
 });

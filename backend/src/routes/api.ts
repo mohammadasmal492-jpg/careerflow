@@ -21,6 +21,7 @@ import {
   createSkillsControllers,
 } from '../controllers/career.ts';
 import { healthController } from '../controllers/health.ts';
+import { createRateLimiter } from '../middleware/rate-limit.ts';
 import {
   createApplicationStatisticsController,
   createCancelInterviewController,
@@ -119,6 +120,7 @@ export interface ApiDependencies {
   readonly careerRepository?: CareerRepository;
   readonly now?: () => Date;
   readonly secureCookies?: boolean;
+  readonly authRateLimitMax?: number;
 }
 
 export function createApiRouter(deps: ApiDependencies = {}) {
@@ -152,6 +154,25 @@ export function createApiRouter(deps: ApiDependencies = {}) {
     deps.now,
   );
   const secureCookies = deps.secureCookies ?? process.env.NODE_ENV === 'production';
+  const authWindowMs = 15 * 60 * 1000;
+  const registerLimiter = createRateLimiter({
+    windowMs: authWindowMs,
+    maxRequests: deps.authRateLimitMax ?? 10,
+    keyPrefix: 'auth-register',
+    now: deps.now,
+  });
+  const loginLimiter = createRateLimiter({
+    windowMs: authWindowMs,
+    maxRequests: deps.authRateLimitMax ?? 20,
+    keyPrefix: 'auth-login',
+    now: deps.now,
+  });
+  const resetLimiter = createRateLimiter({
+    windowMs: authWindowMs,
+    maxRequests: deps.authRateLimitMax ?? 20,
+    keyPrefix: 'auth-reset',
+    now: deps.now,
+  });
 
   router.get(
     '/health',
@@ -169,6 +190,7 @@ export function createApiRouter(deps: ApiDependencies = {}) {
       res.locals.routeTemplate = '/api/v1/auth/register';
       next();
     },
+    registerLimiter,
     validateRegisterRequest,
     createRegisterController(userRepository),
   );
@@ -179,6 +201,7 @@ export function createApiRouter(deps: ApiDependencies = {}) {
       res.locals.routeTemplate = '/api/v1/auth/login';
       next();
     },
+    loginLimiter,
     validateLoginRequest,
     createLoginController(userRepository, sessionService, secureCookies),
   );
@@ -210,6 +233,7 @@ export function createApiRouter(deps: ApiDependencies = {}) {
       res.locals.routeTemplate = '/api/v1/auth/password-reset/requests';
       next();
     },
+    resetLimiter,
     validatePasswordResetRequest,
     createPasswordResetRequestController(passwordResetService),
   );
@@ -220,6 +244,7 @@ export function createApiRouter(deps: ApiDependencies = {}) {
       res.locals.routeTemplate = '/api/v1/auth/password-reset/confirm';
       next();
     },
+    resetLimiter,
     validatePasswordResetConfirm,
     createPasswordResetConfirmController(passwordResetService),
   );
