@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
   "installCommand": "npm --prefix backend ci && npm --prefix frontend ci",
   "buildCommand": "npm --prefix backend run db:generate && npm --prefix backend run build && (test -n \"$DATABASE_URL\" && npm --prefix backend run db:migrate || true) && npm --prefix frontend run build",
   "outputDirectory": "frontend/dist",
